@@ -563,7 +563,8 @@ function NotificationsTab({ accessToken }: { accessToken: string | null }) {
       headers: { Authorization: `Bearer ${accessToken}` },
       credentials: 'include',
     });
-    setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
+    // Pending invitations stay unread until accepted/declined (matches backend)
+    setNotifications((prev) => prev.map((n) => (n.type === 'TREE_INVITE' ? n : { ...n, is_read: true })));
   }
 
   async function markRead(id: string) {
@@ -683,7 +684,7 @@ function NotificationsTab({ accessToken }: { accessToken: string | null }) {
                           {accepting === n.id ? t('notif.accepting') : t('settings.notifications.acceptInvitation')}
                         </button>
                       )}
-                      {n.data.tree_id && (
+                      {n.data.tree_id && n.is_read && (
                         <button
                           onClick={() => navigate(`/trees/${n.data.tree_id}`)}
                           className="px-3 py-1 text-xs font-medium bg-gray-100 text-gray-600 rounded-md hover:bg-gray-200 transition-colors"
@@ -691,12 +692,13 @@ function NotificationsTab({ accessToken }: { accessToken: string | null }) {
                           {t('common.viewTree')}
                         </button>
                       )}
-                      {!n.is_read && (
+                      {n.data.token && !n.is_read && (
                         <button
                           onClick={() => markRead(n.id)}
-                          className="px-3 py-1 text-xs font-medium text-gray-400 hover:text-gray-600 transition-colors"
+                          disabled={accepting === n.id}
+                          className="px-3 py-1 text-xs font-medium bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 disabled:opacity-50 transition-colors"
                         >
-                          {t('common.dismiss')}
+                          {t('notif.decline')}
                         </button>
                       )}
                     </div>

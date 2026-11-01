@@ -19,6 +19,9 @@ interface Notification {
   created_at: string;
 }
 
+// Notification types that stay in the bell until the user acts on them
+const ACTIONABLE_TYPES = new Set(['TREE_INVITE', 'NAMESPACE_INVITE', 'ACCESS_REQUEST', 'MERGE_REQUEST', 'CHANGE_REQUEST']);
+
 function NotificationItem({
   n,
   accessToken,
@@ -476,7 +479,9 @@ export default function AppShell() {
   useEffect(() => {
     if (!notifOpen) return;
     function handleClick(e: MouseEvent) {
-      if (bellRef.current && !bellRef.current.contains(e.target as Node)) {
+      // The bell is rendered in both the desktop sidebar and the mobile bar and
+      // they share bellRef, so match any bell instance rather than one ref.
+      if (!(e.target as Element).closest?.('[data-notif-bell]')) {
         setNotifOpen(false);
       }
     }
@@ -495,18 +500,20 @@ export default function AppShell() {
       });
       if (res.ok) {
         const data: Notification[] = await res.json();
-        const hasUnread = data.some((n) => !n.is_read);
-        // Viewing the panel counts as reading it — reflect that immediately
-        // in the UI instead of waiting for the next fetch to catch up.
-        setNotifications(hasUnread ? data.map((n) => ({ ...n, is_read: true })) : data);
-        if (hasUnread) {
+        // Only show unread items: new ones plus pending actions (invites,
+        // requests) that haven't been acted on. Already-seen ones are hidden.
+        const unread = data.filter((n) => !n.is_read);
+        // Viewing the panel counts as reading it, except items awaiting action
+        // (the backend keeps those unread until the user acts).
+        setNotifications(unread.map((n) => (ACTIONABLE_TYPES.has(n.type) ? n : { ...n, is_read: true })));
+        if (unread.some((n) => !ACTIONABLE_TYPES.has(n.type))) {
           await fetch(`${API_BASE}/notifications/read-all`, {
             method: 'POST',
             headers: { Authorization: `Bearer ${accessToken}` },
             credentials: 'include',
           });
-          setUnreadCount(0);
         }
+        setUnreadCount(unread.filter((n) => ACTIONABLE_TYPES.has(n.type)).length);
       }
     } finally {
       setNotifLoading(false);
@@ -516,7 +523,7 @@ export default function AppShell() {
   const { t } = useTranslation();
 
   const bellButton = (
-    <div ref={bellRef} className="relative">
+    <div ref={bellRef} data-notif-bell className="relative">
       <button
         onClick={openNotifications}
         className="relative p-1.5 rounded-lg hover:bg-black/10 transition-colors"
@@ -548,8 +555,8 @@ export default function AppShell() {
                     headers: { Authorization: `Bearer ${accessToken}` },
                     credentials: 'include',
                   });
-                  setUnreadCount(0);
-                  setNotifications(prev => prev.map(n => ({ ...n, is_read: true })));
+                  setUnreadCount(notifications.filter(n => ACTIONABLE_TYPES.has(n.type)).length);
+                  setNotifications(prev => prev.map(n => (ACTIONABLE_TYPES.has(n.type) ? n : { ...n, is_read: true })));
                 }}
                 className="text-xs text-brand-600 hover:underline"
               >

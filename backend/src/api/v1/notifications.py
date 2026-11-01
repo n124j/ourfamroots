@@ -11,6 +11,8 @@ from src.api.deps import CurrentUserDep, UoWDep
 
 router = APIRouter(tags=["notifications"])
 
+ACTIONABLE_TYPES = ("TREE_INVITE", "NAMESPACE_INVITE", "ACCESS_REQUEST", "MERGE_REQUEST", "CHANGE_REQUEST")
+
 
 class NotificationResponse(BaseModel):
     id: uuid.UUID
@@ -77,8 +79,9 @@ async def mark_read(notification_id: uuid.UUID, current_user: CurrentUserDep, uo
 
 @router.post("/notifications/read-all", status_code=status.HTTP_204_NO_CONTENT, response_model=None, response_class=Response)
 async def mark_all_read(current_user: CurrentUserDep, uow: UoWDep) -> None:
+    # Notifications that still await a user decision stay unread until acted on
     await uow._session.execute(
-        text("UPDATE notifications SET is_read = true WHERE user_id = :uid AND is_read = false"),
-        {"uid": current_user.id},
+        text("UPDATE notifications SET is_read = true WHERE user_id = :uid AND is_read = false AND type <> ALL(:actionable)"),
+        {"uid": current_user.id, "actionable": list(ACTIONABLE_TYPES)},
     )
     await uow._session.commit()
