@@ -11,11 +11,11 @@ services:
         command:
             - postgres
             - -c
-            - shared_buffers=256MB
+            - shared_buffers=512MB
             - -c
             - work_mem=8MB
             - -c
-            - effective_cache_size=1GB
+            - effective_cache_size=4GB
             - -c
             - max_connections=100
             - -c
@@ -24,7 +24,7 @@ services:
             - checkpoint_completion_target=0.9
         deploy:
             resources:
-                limits: {memory: 1G}
+                limits: {memory: 2G}
     redis:
         deploy:
             resources:
@@ -40,11 +40,11 @@ services:
     api:
         deploy:
             resources:
-                limits: {memory: 1G}
+                limits: {memory: 2G}
     worker:
         deploy:
             resources:
-                limits: {memory: 768M}
+                limits: {memory: 1536M}
     frontend:
         deploy:
             resources:

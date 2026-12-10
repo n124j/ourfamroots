@@ -96,7 +96,7 @@ check_env() {
     exit 1
   fi
   chmod 600 .env.prod
-  local required=(DOMAIN POSTGRES_PASSWORD REDIS_PASSWORD MINIO_ROOT_USER MINIO_ROOT_PASSWORD JWT_SECRET_KEY SMTP_USER SMTP_PASSWORD EMAIL_FROM CERTBOT_EMAIL FRONTEND_BASE_URL API_BASE_URL CORS_ORIGINS)
+  local required=(DOMAIN POSTGRES_PASSWORD REDIS_PASSWORD MINIO_ROOT_USER MINIO_ROOT_PASSWORD JWT_SECRET_KEY SMTP_USER SMTP_PASSWORD EMAIL_FROM CERTBOT_EMAIL FRONTEND_BASE_URL API_BASE_URL CORS_ORIGINS SUPER_ADMIN_EMAIL DEFAULT_TENANT_ID S3_PUBLIC_URL)
   local missing=()
   for v in "${required[@]}"; do
     val=$(grep "^${v}=" .env.prod | head -1 | cut -d= -f2-)
@@ -154,6 +154,9 @@ obtain_cert() {
 # ── 8. Nightly backup (local, optional Object Storage upload) ────────────────
 setup_backup() {
   local script="/opt/ourfamroots/backup.sh"
+  local pg_user pg_db
+  pg_user=$(grep "^POSTGRES_USER=" .env.prod | head -1 | cut -d= -f2-); pg_user="${pg_user:-postgres}"
+  pg_db=$(grep "^POSTGRES_DB=" .env.prod | head -1 | cut -d= -f2-);     pg_db="${pg_db:-ourfamroots}"
   sudo mkdir -p /opt/ourfamroots/backups
   sudo chown "$USER":"$USER" /opt/ourfamroots/backups
   sudo tee "$script" >/dev/null <<EOF
@@ -163,7 +166,7 @@ set -euo pipefail
 cd "$REPO_DIR"
 TS=\$(date +%Y%m%d_%H%M%S)
 OUT="/opt/ourfamroots/backups/ourfamroots_\${TS}.sql.gz"
-${COMPOSE[*]} exec -T db pg_dump -U postgres ourfamroots | gzip > "\$OUT"
+${COMPOSE[*]} exec -T db pg_dump -U ${pg_user} ${pg_db} | gzip > "\$OUT"
 find /opt/ourfamroots/backups -name '*.sql.gz' -mtime +7 -delete
 if [ -n "${OCI_BACKUP_BUCKET:-}" ] && command -v oci >/dev/null; then
   oci os object put --bucket-name "${OCI_BACKUP_BUCKET:-}" --file "\$OUT" --name "db/\$(basename "\$OUT")" --force >/dev/null
