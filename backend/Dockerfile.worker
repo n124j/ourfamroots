@@ -28,7 +28,7 @@ RUN python -m compileall -q src/
 USER app
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-    CMD celery -A src.infrastructure.media.celery_app inspect ping -d celery@$HOSTNAME || exit 1
+    CMD celery -A src.infrastructure.media.celery_app inspect ping -d worker@$HOSTNAME || exit 1
 
 CMD ["celery", \
      "-A", "src.infrastructure.media.celery_app", \
