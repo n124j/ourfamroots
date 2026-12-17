@@ -95,13 +95,7 @@ services:
             - ./certbot/webroot:/var/www/certbot
             - ./certbot/conf:/etc/letsencrypt
         entrypoint: >
-            sh -c "
-              certbot certonly --webroot -w /var/www/certbot
-                --email ${CERTBOT_EMAIL}
-                --agree-tos --no-eff-email
-                -d ${DOMAIN}
-                --force-renewal
-            "
+            sh -c "certbot certonly --webroot -w /var/www/certbot --email ${CERTBOT_EMAIL} --agree-tos --no-eff-email -d ${DOMAIN} --force-renewal"
         profiles: ['certbot']
 
     # Cron-style renewal — runs certbot renew every 12 hours
@@ -175,7 +169,7 @@ services:
 
     # ── MinIO (S3-compatible object storage) ───────────────────────────────────
     minio:
-        image: quay.io/minio/minio:RELEASE.2024-05-01T01-11-10Z
+        image: cgr.dev/chainguard/minio:latest
         <<: *restart
         command: server /data --console-address ":9001"
         environment:
@@ -184,27 +178,24 @@ services:
         volumes:
             - minio_data:/data
         healthcheck:
-            test: ['CMD', 'mc', 'ready', 'local']
-            interval: 15s
-            timeout: 5s
-            retries: 5
+            disable: true
         deploy:
             resources:
                 limits: {memory: 192M}
 
     # MinIO bucket initializer (runs once then exits)
     minio-init:
-        image: quay.io/minio/mc:RELEASE.2024-05-09T17-04-24Z
+        image: cgr.dev/chainguard/minio-client:latest-dev
         depends_on:
             minio:
-                condition: service_healthy
+                condition: service_started
         environment:
             MINIO_ROOT_USER: ${MINIO_ROOT_USER}
             MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
             S3_BUCKET: ${S3_BUCKET:-ourfamroots-media}
         entrypoint: >
             /bin/sh -c "
-              mc alias set local http://minio:9000 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD;
+              until mc alias set local http://minio:9000 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD; do sleep 3; done;
               mc mb --ignore-existing local/$$S3_BUCKET;
               mc anonymous set download local/$$S3_BUCKET;
             "
