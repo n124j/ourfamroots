@@ -164,7 +164,7 @@ export default function AdminLoginPage() {
           </form>
         </div>
 
-        <p className="text-center text-xs text-slate-400 mt-4">
+        <p className="text-center text-xs text-slate-500 mt-4">
           OurFamRoots — Super Administrator Access
         </p>
       </div>

@@ -101,7 +101,7 @@ export default function VerifyNewLoginPage() {
               <p className="font-medium mb-0.5">{t('verifyNewLogin.changePasswordTitle')}</p>
               <p className="text-xs">{t('verifyNewLogin.changePasswordDesc')}</p>
             </div>
-            <p className="text-xs text-slate-400">{t('verifyNewLogin.redirecting')}</p>
+            <p className="text-xs text-slate-500">{t('verifyNewLogin.redirecting')}</p>
           </div>
         )}
 

@@ -52,7 +52,7 @@ function RelativeList({
   if (ids.length === 0) return null;
   return (
     <div>
-      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">{label}</h3>
+      <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">{label}</h3>
       <div className="space-y-1">
         {ids.map((id) => {
           const name = nameMap[id] ?? 'Unknown';
@@ -226,7 +226,7 @@ export default function ProfilePage() {
             <RelativeList ids={person.siblings} label={t('profilePage.siblings')} treeId={treeId ?? ''} nameMap={nameMap} photoMap={photoMap} />
           </div>
         ) : (
-          <div className="text-center py-8 text-gray-400">
+          <div className="text-center py-8 text-gray-500">
             <p className="text-sm">{t('profilePage.noRelationships')}</p>
             <Link to={`/trees/${treeId}`} className="text-xs text-brand-500 hover:underline mt-1 inline-block">
               {t('profilePage.addFromCanvas')}

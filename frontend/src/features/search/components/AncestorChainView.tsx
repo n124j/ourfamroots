@@ -59,7 +59,7 @@ export function AncestorChainView({ treeId, personId, mode, maxDepth = 10 }: Pro
       </div>
 
       {query.isLoading && <GenerationSkeletons />}
-      {query.isError  && <p className="text-sm text-red-500">Failed to load {title.toLowerCase()}.</p>}
+      {query.isError  && <p className="text-sm text-red-600">Failed to load {title.toLowerCase()}.</p>}
 
       {query.data?.total === 0 && !query.isLoading && (
         <p className="text-sm text-gray-500">No {title.toLowerCase()} found.</p>
@@ -99,7 +99,7 @@ function GenerationGroup({
         <span className="inline-flex items-center rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-medium text-indigo-800">
           {label}
         </span>
-        <span className="text-xs text-gray-400">{items.length} person{items.length !== 1 ? 's' : ''}</span>
+        <span className="text-xs text-gray-500">{items.length} person{items.length !== 1 ? 's' : ''}</span>
       </div>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">

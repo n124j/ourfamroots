@@ -102,7 +102,7 @@ export default function DiscoverPage() {
         {/* Search input */}
         <div className="relative mb-8">
           <svg
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
             width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor"
             strokeWidth="2" strokeLinecap="round"
           >
@@ -133,7 +133,7 @@ export default function DiscoverPage() {
 
         {/* Results */}
         {!searched && !loading && !searchError && (
-          <div className="text-center py-16 text-gray-400">
+          <div className="text-center py-16 text-gray-500">
             <svg className="mx-auto mb-4" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
               <circle cx="20" cy="20" r="14" />
               <line x1="30" y1="30" x2="42" y2="42" />
@@ -143,7 +143,7 @@ export default function DiscoverPage() {
         )}
 
         {searched && !loading && !searchError && results.length === 0 && (
-          <div className="text-center py-16 text-gray-400">
+          <div className="text-center py-16 text-gray-500">
             <p className="text-sm">{t('discoverPage.noResults', { query: query.trim() })}</p>
           </div>
         )}
@@ -176,7 +176,7 @@ export default function DiscoverPage() {
 
                     {/* Tree description (shown when tree matched by name/description) */}
                     {tree.tree_description && (tree.matched_on.includes('tree_name') || tree.matched_on.includes('tree_description')) && (
-                      <p className="text-xs text-gray-400 mb-2 line-clamp-2">{tree.tree_description}</p>
+                      <p className="text-xs text-gray-500 mb-2 line-clamp-2">{tree.tree_description}</p>
                     )}
 
                     {/* Match source badges + matching persons */}

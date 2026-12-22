@@ -579,7 +579,7 @@ function PosterPedigreeViewComponent({ graph }: PosterPedigreeViewProps) {
       {!isPdfMode && (
         <div className="flex items-center gap-3 px-4 py-2.5 shrink-0 bg-white border-b border-slate-200">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Family Tree Poster</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Family Tree Poster</p>
             <p className="text-sm font-medium text-slate-700 truncate">
               {headerName}'s Family Tree
             </p>

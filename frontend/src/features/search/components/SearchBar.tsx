@@ -58,7 +58,7 @@ export function SearchBar({ treeId, placeholder, onSelect }: Props) {
   return (
     <div className="relative w-full max-w-lg">
       <div className="relative">
-        <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+        <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 pointer-events-none" />
         <input
           ref={inputRef}
           type="search"
@@ -74,7 +74,7 @@ export function SearchBar({ treeId, placeholder, onSelect }: Props) {
           autoComplete="off"
         />
         {isFetching && (
-          <SpinnerIcon className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 animate-spin" />
+          <SpinnerIcon className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 animate-spin" />
         )}
       </div>
 

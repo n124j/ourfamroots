@@ -16,7 +16,7 @@ export function MemberChips({
   emptyLabel?: string;
 }) {
   if (total === 0) {
-    return <span className="text-xs text-gray-400">{emptyLabel}</span>;
+    return <span className="text-xs text-gray-500">{emptyLabel}</span>;
   }
 
   const remaining = total - names.length;

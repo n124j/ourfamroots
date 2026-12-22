@@ -33,7 +33,7 @@ export function MediaGallery({ treeId, personId }: Props) {
   });
 
   if (isLoading) return <GallerySkeleton />;
-  if (isError)   return <p className="text-sm text-red-500">Failed to load media.</p>;
+  if (isError)   return <p className="text-sm text-red-600">Failed to load media.</p>;
   if (!data?.items.length) return <EmptyState />;
 
   const lightboxItem = lightboxId
@@ -101,7 +101,7 @@ function PlaceholderTile({ item }: { item: MediaItem }) {
   const processing = item.status === 'PROCESSING' || item.status === 'CONFIRMED';
 
   return (
-    <div className="flex h-24 items-center justify-center gap-2 text-gray-400">
+    <div className="flex h-24 items-center justify-center gap-2 text-gray-500">
       <span className="text-2xl">{icon}</span>
       {processing && (
         <span className="text-xs">Processing…</span>
@@ -204,7 +204,7 @@ function DocumentViewer({ item }: { item: MediaItem }) {
 
   if (!url) {
     return (
-      <div className="flex h-48 items-center justify-center text-gray-400">
+      <div className="flex h-48 items-center justify-center text-gray-500">
         <span className="text-sm">Loading document…</span>
       </div>
     );
@@ -236,7 +236,7 @@ function GallerySkeleton() {
 
 function EmptyState() {
   return (
-    <div className="flex flex-col items-center gap-2 py-12 text-gray-400">
+    <div className="flex flex-col items-center gap-2 py-12 text-gray-500">
       <span className="text-4xl">🖼</span>
       <p className="text-sm">No media yet. Upload photos and documents above.</p>
     </div>

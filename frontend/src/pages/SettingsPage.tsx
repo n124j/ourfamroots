@@ -40,7 +40,7 @@ function PortalColorField({
           className="w-8 h-8 rounded cursor-pointer border-0 p-0 bg-transparent"
           title={value}
         />
-        <span className="text-xs text-gray-400 font-mono w-16">{value}</span>
+        <span className="text-xs text-gray-500 font-mono w-16">{value}</span>
       </div>
     </div>
   );
@@ -260,7 +260,7 @@ function DeleteAccountModal({
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors text-lg leading-none"
+          className="absolute top-4 right-4 w-7 h-7 flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-colors text-lg leading-none"
           aria-label={t('common.close')}
         >
           ×
@@ -281,7 +281,7 @@ function DeleteAccountModal({
             <ul className="text-sm text-gray-700 space-y-1.5 mb-5 pl-1">
               {deleteItems.map((item: string) => (
                 <li key={item} className="flex items-start gap-2">
-                  <span className="text-red-500 mt-0.5 shrink-0">✕</span>
+                  <span className="text-red-600 mt-0.5 shrink-0">✕</span>
                   {item}
                 </li>
               ))}
@@ -318,7 +318,7 @@ function DeleteAccountModal({
             </div>
 
             <p className="text-sm text-gray-600 mb-1" dangerouslySetInnerHTML={{ __html: t('settings.deleteModal.confirmDesc') }} />
-            <p className="text-xs text-gray-400 mb-5">
+            <p className="text-xs text-gray-500 mb-5">
               {t('settings.deleteModal.linkExpiry')}
             </p>
 
@@ -336,7 +336,7 @@ function DeleteAccountModal({
                   required
                   className="w-full h-10 px-3 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent"
                 />
-                <p className="mt-1 text-xs text-gray-400">
+                <p className="mt-1 text-xs text-gray-500">
                   {t('settings.deleteModal.yourAccountEmail')} <span className="font-medium text-gray-600">{userEmail}</span>
                 </p>
               </div>
@@ -640,7 +640,7 @@ function NotificationsTab({ accessToken }: { accessToken: string | null }) {
             </svg>
           </div>
           <p className="text-sm font-medium text-gray-500">{t('settings.notifications.noNotifications')}</p>
-          <p className="text-xs text-gray-400 mt-1">{t('settings.notifications.allCaughtUp')}</p>
+          <p className="text-xs text-gray-500 mt-1">{t('settings.notifications.allCaughtUp')}</p>
         </div>
       ) : (
         <>
@@ -664,9 +664,9 @@ function NotificationsTab({ accessToken }: { accessToken: string | null }) {
                   <p className="text-sm font-medium text-gray-900 leading-snug">{n.title}</p>
                   {n.body && <p className="text-xs text-gray-500 mt-0.5">{n.body}</p>}
                   <div className="flex items-center gap-3 mt-1.5 flex-wrap">
-                    <span className="text-[11px] text-gray-400">{new Date(n.created_at).toLocaleString()}</span>
+                    <span className="text-[11px] text-gray-500">{new Date(n.created_at).toLocaleString()}</span>
                     <span className="text-[11px] text-gray-300">·</span>
-                    <span className="text-[11px] text-gray-400">{expiresIn(n.created_at)}</span>
+                    <span className="text-[11px] text-gray-500">{expiresIn(n.created_at)}</span>
                   </div>
 
                   {itemErrors[n.id] && (
@@ -716,7 +716,7 @@ function NotificationsTab({ accessToken }: { accessToken: string | null }) {
                       {!n.is_read && (
                         <button
                           onClick={() => markRead(n.id)}
-                          className="px-3 py-1 text-xs font-medium text-gray-400 hover:text-gray-600 transition-colors"
+                          className="px-3 py-1 text-xs font-medium text-gray-500 hover:text-gray-600 transition-colors"
                         >
                           {t('common.dismiss')}
                         </button>
@@ -731,7 +731,7 @@ function NotificationsTab({ accessToken }: { accessToken: string | null }) {
 
         {totalPages > 1 && (
           <div className="flex items-center justify-between pt-2">
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-gray-500">
               {page * ITEMS_PER_PAGE + 1}–{Math.min((page + 1) * ITEMS_PER_PAGE, notifications.length)} {t('common.of')} {notifications.length}
             </span>
             <div className="flex gap-2">
@@ -849,7 +849,7 @@ function HiddenTreesTab({ accessToken }: { accessToken: string | null }) {
                   )}
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-gray-900 truncate">{tree.name}</p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-gray-500">
                       {t('settings.hiddenTrees.hiddenOn', {
                         date: new Date(tree.hidden_at).toLocaleString(undefined, {
                           year: 'numeric', month: 'short', day: 'numeric',
@@ -872,7 +872,7 @@ function HiddenTreesTab({ accessToken }: { accessToken: string | null }) {
 
           {data && data.total_pages > 1 && (
             <div className="flex items-center justify-between pt-2">
-              <span className="text-xs text-gray-400">
+              <span className="text-xs text-gray-500">
                 {(data.page - 1) * data.page_size + 1}–{Math.min(data.page * data.page_size, data.total)} {t('common.of')} {data.total}
               </span>
               <div className="flex gap-2">
@@ -1228,7 +1228,7 @@ export default function SettingsPage() {
             <div>
               <p className="text-sm font-medium text-gray-900">{t('settings.profile.profilePicture')}</p>
               {profile?.oauth_providers?.length ? (
-                <p className="text-xs text-gray-400 mt-0.5">
+                <p className="text-xs text-gray-500 mt-0.5">
                   {t('settings.profile.syncedFrom', { providers: profile.oauth_providers.map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(', ') })}
                 </p>
               ) : (
@@ -1257,7 +1257,7 @@ export default function SettingsPage() {
                       type="button"
                       disabled={avatarUploading}
                       onClick={handleAvatarRemove}
-                      className="text-xs font-medium text-red-500 hover:text-red-600 disabled:opacity-50"
+                      className="text-xs font-medium text-red-600 hover:text-red-600 disabled:opacity-50"
                     >
                       {t('common.remove')}
                     </button>
@@ -1306,7 +1306,7 @@ export default function SettingsPage() {
                   {ROLE_LABEL[profile.app_role] ?? profile.app_role}
                 </span>
               )}
-              <span className="text-xs text-gray-400">{t('settings.profile.assignedByAdmin')}</span>
+              <span className="text-xs text-gray-500">{t('settings.profile.assignedByAdmin')}</span>
             </div>
           </div>
           {profileMsg && (
@@ -1344,7 +1344,7 @@ export default function SettingsPage() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                 required
               />
-              <p className="text-xs text-gray-400 mt-1">{t('settings.security.passwordHint')}</p>
+              <p className="text-xs text-gray-500 mt-1">{t('settings.security.passwordHint')}</p>
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">{t('settings.security.confirmNewPassword')}</label>

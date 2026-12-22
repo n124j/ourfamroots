@@ -52,7 +52,7 @@ export function RelationshipSection({
                   <PersonAvatar photoUrl={other?.photoUrl} name={name} sex={other?.sex ?? 'UNKNOWN'} size={28} />
                   <div className="flex-1 min-w-0">
                     <span className="text-sm text-gray-800 group-hover:text-brand-600 transition-colors truncate block">{name}</span>
-                    <span className="text-[10px] text-gray-400 block truncate">{label}</span>
+                    <span className="text-[10px] text-gray-500 block truncate">{label}</span>
                   </div>
                 </button>
                 {canWrite && (
@@ -70,7 +70,7 @@ export function RelationshipSection({
           })}
         </div>
       ) : (
-        <p className="px-4 py-6 text-center text-sm text-gray-400">{t('treeForm.noOtherRelationships')}</p>
+        <p className="px-4 py-6 text-center text-sm text-gray-500">{t('treeForm.noOtherRelationships')}</p>
       )}
     </div>
   );

@@ -307,7 +307,7 @@ function NamespaceCombobox({
   return (
     <SearchableCombobox<Namespace>
       fetchPage={fetchPage}
-      renderOption={(ns) => <>{ns.name} <span className="text-gray-400">/{ns.slug}</span>{ns.is_global ? ` · ${t('adminPage.globalTag')}` : ''}</>}
+      renderOption={(ns) => <>{ns.name} <span className="text-gray-500">/{ns.slug}</span>{ns.is_global ? ` · ${t('adminPage.globalTag')}` : ''}</>}
       getLabel={(ns) => ns.name}
       selected={selected}
       onSelect={onSelect}
@@ -384,14 +384,14 @@ function CreateUserModal({
         </p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">{t('adminPage.email')} <span className="text-red-500">*</span></label>
+            <label className="block text-xs font-medium text-gray-600 mb-1">{t('adminPage.email')} <span className="text-red-600">*</span></label>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus
               className="w-full h-9 px-3 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
               placeholder="user@example.com" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1">{t('adminPage.firstName')} <span className="text-red-500">*</span></label>
+              <label className="block text-xs font-medium text-gray-600 mb-1">{t('adminPage.firstName')} <span className="text-red-600">*</span></label>
               <input type="text" value={givenName} onChange={(e) => setGivenName(e.target.value)} required maxLength={100}
                 className="w-full h-9 px-3 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" />
             </div>
@@ -514,14 +514,14 @@ function EditUserModal({
             </div>
           </div>
           <div>
-            <label className={`block text-xs font-medium mb-1 ${isSelf ? 'text-gray-400' : 'text-gray-600'}`}>{t('adminPage.role')}</label>
+            <label className={`block text-xs font-medium mb-1 ${isSelf ? 'text-gray-500' : 'text-gray-600'}`}>{t('adminPage.role')}</label>
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as typeof role)}
               disabled={isSelf}
               title={isSelf ? 'You cannot change your own role' : undefined}
               className={`w-full h-9 px-3 text-sm border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 ${
-                isSelf ? 'border-gray-200 text-gray-400 cursor-not-allowed bg-gray-50' : 'border-gray-300'
+                isSelf ? 'border-gray-200 text-gray-500 cursor-not-allowed bg-gray-50' : 'border-gray-300'
               }`}
             >
               {ROLE_OPTIONS.map((r) => <option key={r} value={r}>{t('roles.' + r)}</option>)}
@@ -536,7 +536,7 @@ function EditUserModal({
               title={isSelf ? 'You cannot deactivate your own account' : undefined}
               className="w-4 h-4 accent-brand-500 disabled:cursor-not-allowed"
             />
-            <span className={`text-sm ${isSelf ? 'text-gray-400' : 'text-gray-700'}`}>{t('adminPage.accountActive')}</span>
+            <span className={`text-sm ${isSelf ? 'text-gray-500' : 'text-gray-700'}`}>{t('adminPage.accountActive')}</span>
           </label>
           <label className={`flex items-center gap-3 ${isSelf ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}>
             <input
@@ -547,7 +547,7 @@ function EditUserModal({
               title={isSelf ? 'You cannot change your own verification status' : undefined}
               className="w-4 h-4 accent-brand-500 disabled:cursor-not-allowed"
             />
-            <span className={`text-sm ${isSelf ? 'text-gray-400' : 'text-gray-700'}`}>{t('adminPage.emailVerified')}</span>
+            <span className={`text-sm ${isSelf ? 'text-gray-500' : 'text-gray-700'}`}>{t('adminPage.emailVerified')}</span>
           </label>
           {error && <p className="text-sm text-red-600">{error}</p>}
           <div className="flex justify-end gap-3 pt-1">
@@ -655,7 +655,7 @@ function Step2MergePanel({
                 <div className="w-5 h-5 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
               </div>
             ) : pList.length === 0 ? (
-              <p className="text-xs text-gray-400">{t('adminPage.noPeopleInTree')}</p>
+              <p className="text-xs text-gray-500">{t('adminPage.noPeopleInTree')}</p>
             ) : (
               <select
                 value={pivots[tid] ?? ''}
@@ -722,7 +722,7 @@ function Step2MergePanel({
               </ul>
             </div>
           ) : (
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-500">
               {t('adminPage.noIdenticalFound')}
             </p>
           )
@@ -978,7 +978,7 @@ function MergeTreesPanel({ token }: { token: string | null }) {
         {([t('adminPage.step1Label'), t('adminPage.step2Label'), t('adminPage.step3Label')]).map((label, i) => (
           <React.Fragment key={i}>
             {i > 0 && <span className="text-gray-300">›</span>}
-            <span className={step === i + 1 ? 'text-brand-600 font-medium' : 'text-gray-400'}>{label}</span>
+            <span className={step === i + 1 ? 'text-brand-600 font-medium' : 'text-gray-500'}>{label}</span>
           </React.Fragment>
         ))}
       </div>
@@ -988,7 +988,7 @@ function MergeTreesPanel({ token }: { token: string | null }) {
         <div className="space-y-5">
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">
-              {t('adminPage.newTreeName')} <span className="text-red-500">*</span>
+              {t('adminPage.newTreeName')} <span className="text-red-600">*</span>
             </label>
             <input
               type="text"
@@ -1011,11 +1011,11 @@ function MergeTreesPanel({ token }: { token: string | null }) {
 
           <div>
             <p className="text-xs font-medium text-gray-600 mb-2">
-              {t('adminPage.selectTreesToMerge')} <span className="text-red-500">*</span>
-              <span className="text-gray-400 font-normal ml-1">{t('adminPage.minimum2')}</span>
+              {t('adminPage.selectTreesToMerge')} <span className="text-red-600">*</span>
+              <span className="text-gray-500 font-normal ml-1">{t('adminPage.minimum2')}</span>
             </p>
             {allTrees.length === 0 ? (
-              <p className="text-sm text-gray-400">{t('adminPage.noTreesFound')}</p>
+              <p className="text-sm text-gray-500">{t('adminPage.noTreesFound')}</p>
             ) : (
               <div className="border border-gray-200 rounded-lg divide-y divide-gray-100 max-h-64 overflow-y-auto">
                 {allTrees.map(tree => (
@@ -1319,7 +1319,7 @@ function BroadcastPanel({ token }: { token: string | null }) {
               className={`px-3 py-1.5 text-xs font-semibold rounded-full border-2 transition-colors ${
                 category === c.value
                   ? `${c.color} border-current`
-                  : 'bg-gray-50 text-gray-400 border-transparent hover:bg-gray-100'
+                  : 'bg-gray-50 text-gray-500 border-transparent hover:bg-gray-100'
               }`}
             >
               {c.label}
@@ -1395,7 +1395,7 @@ function BroadcastPanel({ token }: { token: string | null }) {
               <label className="block text-xs font-medium text-gray-600 mb-1">Add members of a user group</label>
               <SearchableCombobox<UserGroup>
                 fetchPage={fetchUserGroupsPage}
-                renderOption={(ug) => <>{ug.name} <span className="text-gray-400">({ug.member_count} members)</span></>}
+                renderOption={(ug) => <>{ug.name} <span className="text-gray-500">({ug.member_count} members)</span></>}
                 getLabel={() => ''}
                 selected={null}
                 onSelect={handleAddFromUserGroup}
@@ -1486,7 +1486,7 @@ function BroadcastPanel({ token }: { token: string | null }) {
             {sending ? t('adminPage.sending') : t('adminPage.sendBroadcast')}
           </button>
           {feedback && (
-            <span className={`text-sm font-medium ${feedback.type === 'success' ? 'text-green-600' : 'text-red-500'}`}>
+            <span className={`text-sm font-medium ${feedback.type === 'success' ? 'text-green-600' : 'text-red-600'}`}>
               {feedback.text}
             </span>
           )}
@@ -1542,7 +1542,7 @@ function BroadcastPanel({ token }: { token: string | null }) {
                       <span className="text-xs whitespace-nowrap" style={{ color: 'var(--portal-text-muted)' }}>
                         {new Date(h.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                       </span>
-                      <svg className={`w-4 h-4 text-gray-400 transition-transform ${isExpanded ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className={`w-4 h-4 text-gray-500 transition-transform ${isExpanded ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                       </svg>
                     </button>
@@ -1572,7 +1572,7 @@ function BroadcastPanel({ token }: { token: string | null }) {
                           <button
                             onClick={() => handleDeleteLog(h.id)}
                             disabled={deletingId === h.id}
-                            className="text-xs text-red-500 hover:text-red-700 font-medium disabled:opacity-50"
+                            className="text-xs text-red-600 hover:text-red-700 font-medium disabled:opacity-50"
                           >
                             {deletingId === h.id ? 'Deleting…' : 'Delete'}
                           </button>
@@ -1919,10 +1919,10 @@ function GlobalTreesPanel({ token }: { token: string | null }) {
       {/* Make trees global */}
       <div className="rounded-xl border p-5 mb-6" style={{ background: 'var(--portal-card-bg)', borderColor: 'var(--portal-border)' }}>
         <p className="text-xs font-medium text-gray-600 mb-2">
-          {t('adminPage.selectTreesGlobal')} <span className="text-red-500">*</span>
+          {t('adminPage.selectTreesGlobal')} <span className="text-red-600">*</span>
         </p>
         {allTrees.length === 0 ? (
-          <p className="text-sm text-gray-400">{t('adminPage.noTreesFound')}</p>
+          <p className="text-sm text-gray-500">{t('adminPage.noTreesFound')}</p>
         ) : (
           <div className="border border-gray-200 rounded-lg divide-y divide-gray-100 max-h-56 overflow-y-auto mb-4">
             {allTrees.map((tree) => (
@@ -1934,14 +1934,14 @@ function GlobalTreesPanel({ token }: { token: string | null }) {
                   className="rounded border-gray-300 text-brand-500"
                 />
                 <span className="text-sm text-gray-800">{tree.name}</span>
-                <span className="text-xs text-gray-400">{tree.namespace_name}</span>
+                <span className="text-xs text-gray-500">{tree.namespace_name}</span>
               </label>
             ))}
           </div>
         )}
 
         <p className="text-xs font-medium text-gray-600 mb-1">
-          {t('adminPage.selectPermissionGroup')} <span className="text-red-500">*</span>
+          {t('adminPage.selectPermissionGroup')} <span className="text-red-600">*</span>
         </p>
         <div className="mb-4">
           <SearchableCombobox<PermissionGroup>
@@ -1974,7 +1974,7 @@ function GlobalTreesPanel({ token }: { token: string | null }) {
       {/* Currently-global groups */}
       <h3 className="text-sm font-semibold text-gray-700 mb-2">{t('adminPage.globalGroupsHeading')}</h3>
       {globalGroups.length === 0 ? (
-        <p className="text-sm text-gray-400 text-center py-6 border border-dashed border-gray-200 rounded-lg">
+        <p className="text-sm text-gray-500 text-center py-6 border border-dashed border-gray-200 rounded-lg">
           {t('adminPage.noGlobalGroups')}
         </p>
       ) : (
@@ -2001,7 +2001,7 @@ function GlobalTreesPanel({ token }: { token: string | null }) {
                   <div className="w-4 h-4 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
                 </div>
               ) : (groupTrees[g.id]?.length ?? 0) === 0 ? (
-                <p className="text-xs text-gray-400">{t('adminPage.noTreesFound')}</p>
+                <p className="text-xs text-gray-500">{t('adminPage.noTreesFound')}</p>
               ) : (
                 <div className="flex flex-wrap gap-1.5">
                   {(groupTrees[g.id] ?? []).map((gt) => (
@@ -2009,7 +2009,7 @@ function GlobalTreesPanel({ token }: { token: string | null }) {
                       {gt.tree_name}
                       <button
                         onClick={() => handleRemoveTreeFromGroup(g.id, gt.tree_id)}
-                        className="text-gray-400 hover:text-red-600 leading-none"
+                        className="text-gray-500 hover:text-red-600 leading-none"
                         title={t('common.remove')}
                       >
                         ×
@@ -2081,7 +2081,7 @@ function CreateNamespaceModal({
         </p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">{t('adminPage.name')} <span className="text-red-500">*</span></label>
+            <label className="block text-xs font-medium text-gray-600 mb-1">{t('adminPage.name')} <span className="text-red-600">*</span></label>
             <input type="text" value={name} required autoFocus maxLength={255}
               onChange={(e) => {
                 setName(e.target.value);
@@ -2093,8 +2093,8 @@ function CreateNamespaceModal({
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">
-              {t('adminPage.slugLabel')} <span className="text-red-500">*</span>
-              <span className="text-gray-400 font-normal ml-1">(auto-generated — edit if you need something different)</span>
+              {t('adminPage.slugLabel')} <span className="text-red-600">*</span>
+              <span className="text-gray-500 font-normal ml-1">(auto-generated — edit if you need something different)</span>
             </label>
             <input type="text" value={slug} required maxLength={100} pattern="[a-z0-9]+(-[a-z0-9]+)*"
               onChange={(e) => { setSlugTouched(true); setSlug(e.target.value); }}
@@ -2165,7 +2165,7 @@ function EditNamespaceModal({
         <p className="text-xs text-gray-500 mb-4">/{namespace.slug}</p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">{t('adminPage.name')} <span className="text-red-500">*</span></label>
+            <label className="block text-xs font-medium text-gray-600 mb-1">{t('adminPage.name')} <span className="text-red-600">*</span></label>
             <input type="text" value={name} required autoFocus maxLength={255}
               onChange={(e) => setName(e.target.value)}
               className="w-full h-9 px-3 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" />
@@ -2237,7 +2237,7 @@ function InviteToNamespaceModal({
         </p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">{t('adminPage.email')} <span className="text-red-500">*</span></label>
+            <label className="block text-xs font-medium text-gray-600 mb-1">{t('adminPage.email')} <span className="text-red-600">*</span></label>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus
               className="w-full h-9 px-3 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
               placeholder="user@example.com" />
@@ -2451,7 +2451,7 @@ function NamespaceMembersModal({
               <div className="w-6 h-6 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
             </div>
           ) : items.length === 0 ? (
-            <p className="text-sm text-gray-400 text-center py-10">No members found</p>
+            <p className="text-sm text-gray-500 text-center py-10">No members found</p>
           ) : (
             <ul className="divide-y divide-gray-100">
               {items.map((u) => (
@@ -2460,7 +2460,7 @@ function NamespaceMembersModal({
                     <UserAvatar displayName={displayName(u)} avatarUrl={u.avatar_url} size="sm" />
                     <div className="min-w-0">
                       <p className="text-sm text-gray-800 truncate">{displayName(u)}</p>
-                      <p className="text-xs text-gray-400 truncate">{u.email}</p>
+                      <p className="text-xs text-gray-500 truncate">{u.email}</p>
                     </div>
                     <span className={`shrink-0 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${ROLE_BADGE[u.app_role]}`}>
                       {t('roles.' + u.app_role)}
@@ -2480,19 +2480,19 @@ function NamespaceMembersModal({
             </ul>
           )}
 
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mt-5 mb-2">Invitations</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500 mt-5 mb-2">Invitations</h3>
           {invError && <p className="text-sm text-red-600 mb-2">{invError}</p>}
           {invLoading ? (
             <div className="flex justify-center py-6">
               <div className="w-5 h-5 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
             </div>
           ) : invitations.length === 0 ? (
-            <p className="text-sm text-gray-400 py-4">No invitations sent yet</p>
+            <p className="text-sm text-gray-500 py-4">No invitations sent yet</p>
           ) : (
             <div className="overflow-x-auto -mx-2">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-xs font-semibold uppercase tracking-wider text-gray-400">
+                  <tr className="text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
                     <th className="px-2 py-1.5 font-semibold">Email</th>
                     <th className="px-2 py-1.5 font-semibold">Sent</th>
                     <th className="px-2 py-1.5 font-semibold">Status</th>
@@ -2504,7 +2504,7 @@ function NamespaceMembersModal({
                     <tr key={inv.id}>
                       <td className="px-2 py-2 max-w-[160px]">
                         <p className="text-gray-800 truncate" title={inv.invitee_email}>{inv.invitee_email}</p>
-                        <p className="text-xs text-gray-400 truncate">{t('roles.' + inv.role)} · by {inv.inviter_name}</p>
+                        <p className="text-xs text-gray-500 truncate">{t('roles.' + inv.role)} · by {inv.inviter_name}</p>
                       </td>
                       <td className="px-2 py-2 whitespace-nowrap text-xs text-gray-500">
                         {new Date(inv.created_at).toLocaleString(undefined, {
@@ -2534,7 +2534,7 @@ function NamespaceMembersModal({
 
               {invTotalPages > 1 && (
                 <div className="flex items-center justify-between mt-2 px-2">
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-gray-500">
                     {(invPage - 1) * INVITATIONS_PAGE_SIZE + 1}–{Math.min(invPage * INVITATIONS_PAGE_SIZE, invTotal)} of {invTotal}
                   </span>
                   <div className="flex items-center gap-2">
@@ -2719,7 +2719,7 @@ function NamespacesPanel({ token, currentUserId }: { token: string | null; curre
       {/* Filters */}
       <div className="flex flex-wrap gap-3 mb-4">
         <div className="relative flex-1 min-w-48">
-          <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+          <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"
             fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
               d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -2762,7 +2762,7 @@ function NamespacesPanel({ token, currentUserId }: { token: string | null; curre
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-sm font-semibold text-gray-900">{ns.name}</span>
-                  <span className="text-xs text-gray-400">/{ns.slug}</span>
+                  <span className="text-xs text-gray-500">/{ns.slug}</span>
                   {ns.is_global && (
                     <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">
                       Global
@@ -3132,7 +3132,7 @@ export default function AdminPage() {
       {/* Filters */}
       <div className="flex flex-wrap gap-3 mb-4">
         <div className="relative flex-1 min-w-48">
-          <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+          <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"
             fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
               d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -3239,10 +3239,10 @@ export default function AdminPage() {
                         {user.namespace ? (
                           <span className="inline-flex items-center gap-1.5 text-xs text-gray-700">
                             {user.namespace.name}
-                            <span className="text-gray-400">/{user.namespace.slug}</span>
+                            <span className="text-gray-500">/{user.namespace.slug}</span>
                           </span>
                         ) : (
-                          <span className="text-xs text-gray-400">—</span>
+                          <span className="text-xs text-gray-500">—</span>
                         )}
                       </td>
                     )}
@@ -3490,7 +3490,7 @@ function PermissionGroupsPanel({ token }: { token: string | null }) {
                   <td className="px-4 py-3">
                     <div className="font-medium text-gray-900">{g.name}</div>
                     {g.description && <div className="text-xs text-gray-500 mt-0.5">{g.description}</div>}
-                    <div className="text-xs text-gray-400 mt-0.5">{t(LEVEL_DESC_KEY[g.permission_level])}</div>
+                    <div className="text-xs text-gray-500 mt-0.5">{t(LEVEL_DESC_KEY[g.permission_level])}</div>
                   </td>
                   <td className="px-4 py-3">
                     <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${LEVEL_BADGE[g.permission_level]}`}>
@@ -3625,7 +3625,7 @@ function GroupFormModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">
-              {t('adminPage.groupName')} <span className="text-red-500">*</span>
+              {t('adminPage.groupName')} <span className="text-red-600">*</span>
             </label>
             <input
               type="text" value={name} onChange={(e) => setName(e.target.value)}
@@ -3833,10 +3833,10 @@ function GroupDetailModal({
               <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${LEVEL_BADGE[group.permission_level]}`}>
                 {t(LEVEL_LABEL_KEY[group.permission_level])}
               </span>
-              <span className="text-xs text-gray-400">{t(LEVEL_DESC_KEY[group.permission_level])}</span>
+              <span className="text-xs text-gray-500">{t(LEVEL_DESC_KEY[group.permission_level])}</span>
             </div>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 text-xl leading-none mt-1">×</button>
+          <button onClick={onClose} className="text-gray-500 hover:text-gray-600 text-xl leading-none mt-1">×</button>
         </div>
 
         {loading ? (
@@ -3884,7 +3884,7 @@ function GroupDetailModal({
               )}
 
               {groupTrees.length === 0 ? (
-                <p className="text-sm text-gray-400 text-center py-3 border border-dashed border-gray-200 rounded-lg">
+                <p className="text-sm text-gray-500 text-center py-3 border border-dashed border-gray-200 rounded-lg">
                   No trees yet. Add trees for members to access.
                 </p>
               ) : (
@@ -3893,7 +3893,7 @@ function GroupDetailModal({
                     <div key={gt.id} className="flex items-center justify-between px-3 py-2 hover:bg-gray-50">
                       <span className="text-sm font-medium text-gray-800">{gt.tree_name}</span>
                       <button onClick={() => handleRemoveTree(gt.id)}
-                        className="text-xs text-red-500 hover:text-red-700">{t('common.remove')}</button>
+                        className="text-xs text-red-600 hover:text-red-700">{t('common.remove')}</button>
                     </div>
                   ))}
                 </div>
@@ -3915,7 +3915,7 @@ function GroupDetailModal({
                   <div className="flex-1">
                     <SearchableCombobox<PickableUser>
                       fetchPage={fetchUsersPage}
-                      renderOption={(u) => <>{u.display_name} <span className="text-gray-400">({u.email})</span></>}
+                      renderOption={(u) => <>{u.display_name} <span className="text-gray-500">({u.email})</span></>}
                       getLabel={(u) => u.display_name}
                       selected={selUser}
                       onSelect={setSelUser}
@@ -3935,7 +3935,7 @@ function GroupDetailModal({
               )}
 
               {groupMembers.length === 0 ? (
-                <p className="text-sm text-gray-400 text-center py-3 border border-dashed border-gray-200 rounded-lg">
+                <p className="text-sm text-gray-500 text-center py-3 border border-dashed border-gray-200 rounded-lg">
                   No members yet. Add users to grant them access to all group trees.
                 </p>
               ) : (
@@ -3947,7 +3947,7 @@ function GroupDetailModal({
                         <div className="text-xs text-gray-500">{m.user_email}</div>
                       </div>
                       <button onClick={() => handleRemoveMember(m.id)}
-                        className="text-xs text-red-500 hover:text-red-700">{t('common.remove')}</button>
+                        className="text-xs text-red-600 hover:text-red-700">{t('common.remove')}</button>
                     </div>
                   ))}
                 </div>
@@ -3969,7 +3969,7 @@ function GroupDetailModal({
                   <div className="flex-1">
                     <SearchableCombobox<UserGroup>
                       fetchPage={fetchUserGroupsPage}
-                      renderOption={(ug) => <>{ug.name} <span className="text-gray-400">({ug.member_count} members)</span></>}
+                      renderOption={(ug) => <>{ug.name} <span className="text-gray-500">({ug.member_count} members)</span></>}
                       getLabel={(ug) => ug.name}
                       selected={selUserGroup}
                       onSelect={setSelUserGroup}
@@ -3989,7 +3989,7 @@ function GroupDetailModal({
               )}
 
               {groupUserGroups.length === 0 ? (
-                <p className="text-sm text-gray-400 text-center py-3 border border-dashed border-gray-200 rounded-lg">
+                <p className="text-sm text-gray-500 text-center py-3 border border-dashed border-gray-200 rounded-lg">
                   No user groups linked. Link one to grant access to all of its members at once.
                 </p>
               ) : (
@@ -4001,7 +4001,7 @@ function GroupDetailModal({
                         <div className="text-xs text-gray-500">{l.member_count} member{l.member_count === 1 ? '' : 's'}</div>
                       </div>
                       <button onClick={() => handleRemoveUserGroup(l.id)}
-                        className="text-xs text-red-500 hover:text-red-700">{t('common.remove')}</button>
+                        className="text-xs text-red-600 hover:text-red-700">{t('common.remove')}</button>
                     </div>
                   ))}
                 </div>
@@ -4197,7 +4197,7 @@ function UserGroupFormModal({
         <h2 className="text-lg font-semibold text-gray-900 mb-4">{initial ? t('adminPage.editUserGroup') : t('adminPage.createUserGroup')}</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">{t('adminPage.name')} <span className="text-red-500">*</span></label>
+            <label className="block text-xs font-medium text-gray-600 mb-1">{t('adminPage.name')} <span className="text-red-600">*</span></label>
             <input type="text" value={name} onChange={(e) => setName(e.target.value)} required maxLength={255} autoFocus
               placeholder={t('adminPage.userGroupNamePlaceholder')}
               className="w-full h-9 px-3 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" />
@@ -4334,9 +4334,9 @@ function UserGroupDetailModal({
         <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-gray-100">
           <div>
             <h2 className="text-lg font-semibold text-gray-900">{group.name}</h2>
-            {group.description && <p className="text-xs text-gray-400 mt-1">{group.description}</p>}
+            {group.description && <p className="text-xs text-gray-500 mt-1">{group.description}</p>}
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 text-xl leading-none mt-1">×</button>
+          <button onClick={onClose} className="text-gray-500 hover:text-gray-600 text-xl leading-none mt-1">×</button>
         </div>
 
         {loading ? (
@@ -4386,7 +4386,7 @@ function UserGroupDetailModal({
                   <div className="flex-1">
                     <SearchableCombobox<PickableUser>
                       fetchPage={fetchUsersPage}
-                      renderOption={(u) => <>{u.display_name} <span className="text-gray-400">({u.email})</span></>}
+                      renderOption={(u) => <>{u.display_name} <span className="text-gray-500">({u.email})</span></>}
                       getLabel={(u) => u.display_name}
                       selected={selUser}
                       onSelect={setSelUser}
@@ -4406,7 +4406,7 @@ function UserGroupDetailModal({
               )}
 
               {members.length === 0 ? (
-                <p className="text-sm text-gray-400 text-center py-3 border border-dashed border-gray-200 rounded-lg">
+                <p className="text-sm text-gray-500 text-center py-3 border border-dashed border-gray-200 rounded-lg">
                   {t('adminPage.noMembersYet')}
                 </p>
               ) : (
@@ -4419,14 +4419,14 @@ function UserGroupDetailModal({
                           <div className="flex items-center gap-2">
                             <div>
                               <div className="text-sm font-medium text-gray-800">{m.user_display_name}</div>
-                              <div className="text-xs text-gray-400">{m.user_email}</div>
+                              <div className="text-xs text-gray-500">{m.user_email}</div>
                             </div>
                             <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${ROLE_BADGE[m.app_role] ?? 'bg-gray-100 text-gray-600'}`}>
                               {m.app_role.charAt(0) + m.app_role.slice(1).toLowerCase()}
                             </span>
                           </div>
                           <button onClick={() => handleRemoveMember(m.id)}
-                            className="text-xs text-red-500 hover:text-red-700">{t('adminPage.remove')}</button>
+                            className="text-xs text-red-600 hover:text-red-700">{t('adminPage.remove')}</button>
                         </div>
                       ))}
                   </div>
@@ -4572,7 +4572,7 @@ function SubscriptionsPanel({ token }: { token: string | null }) {
                   </td>
                   <td className="px-4 py-3 text-sm">
                     {!s.expires_at ? (
-                      <span className="text-gray-400">—</span>
+                      <span className="text-gray-500">—</span>
                     ) : (
                       <div>
                         <div className="text-gray-600">{formatExpiry(s.expires_at)}</div>
@@ -4726,7 +4726,7 @@ function SubscriptionFormModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">
-              {t('adminPage.name')} <span className="text-red-500">*</span>
+              {t('adminPage.name')} <span className="text-red-600">*</span>
             </label>
             <input
               type="text" value={name} onChange={(e) => setName(e.target.value)}
@@ -4757,7 +4757,7 @@ function SubscriptionFormModal({
                 className="accent-brand-500" />
               {t('adminPage.subscriptionDefaultCheckbox')}
             </label>
-            <p className="text-xs text-gray-400 mt-1 pl-6">{t('adminPage.subscriptionDefaultHint')}</p>
+            <p className="text-xs text-gray-500 mt-1 pl-6">{t('adminPage.subscriptionDefaultHint')}</p>
           </div>
           <div>
             <label className="flex items-center gap-2 text-xs font-medium text-gray-600 mb-2">
@@ -4939,7 +4939,7 @@ function SubscriptionDetailModal({
               )}
             </div>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 text-xl leading-none mt-1">×</button>
+          <button onClick={onClose} className="text-gray-500 hover:text-gray-600 text-xl leading-none mt-1">×</button>
         </div>
 
         {loading ? (
@@ -4979,7 +4979,7 @@ function SubscriptionDetailModal({
               )}
 
               {subFilters.length === 0 ? (
-                <p className="text-sm text-gray-400 text-center py-3 border border-dashed border-gray-200 rounded-lg">
+                <p className="text-sm text-gray-500 text-center py-3 border border-dashed border-gray-200 rounded-lg">
                   {t('adminPage.noFiltersYet')}
                 </p>
               ) : (
@@ -4990,7 +4990,7 @@ function SubscriptionDetailModal({
                         {availFilters.find((af) => af.key === f.filter_key)?.label ?? f.filter_key}
                       </span>
                       <button onClick={() => handleRemoveFilter(f)}
-                        className="text-xs text-red-500 hover:text-red-700">{t('adminPage.remove')}</button>
+                        className="text-xs text-red-600 hover:text-red-700">{t('adminPage.remove')}</button>
                     </div>
                   ))}
                 </div>
@@ -5017,7 +5017,7 @@ function SubscriptionDetailModal({
                   <div className="flex-1">
                     <SearchableCombobox<PickableUser>
                       fetchPage={fetchUsersPage}
-                      renderOption={(u) => <>{u.display_name} <span className="text-gray-400">({u.email})</span></>}
+                      renderOption={(u) => <>{u.display_name} <span className="text-gray-500">({u.email})</span></>}
                       getLabel={(u) => u.display_name}
                       selected={selUser}
                       onSelect={setSelUser}
@@ -5037,7 +5037,7 @@ function SubscriptionDetailModal({
               )}
 
               {subMembers.length === 0 ? (
-                <p className="text-sm text-gray-400 text-center py-3 border border-dashed border-gray-200 rounded-lg">
+                <p className="text-sm text-gray-500 text-center py-3 border border-dashed border-gray-200 rounded-lg">
                   {t('adminPage.noMembersGrantFilters')}
                 </p>
               ) : (
@@ -5049,7 +5049,7 @@ function SubscriptionDetailModal({
                         <div className="text-xs text-gray-500">{m.user_email}</div>
                       </div>
                       <button onClick={() => handleRemoveMember(m.id)}
-                        className="text-xs text-red-500 hover:text-red-700">{t('adminPage.remove')}</button>
+                        className="text-xs text-red-600 hover:text-red-700">{t('adminPage.remove')}</button>
                     </div>
                   ))}
                 </div>

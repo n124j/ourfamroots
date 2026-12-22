@@ -20,6 +20,11 @@ import { checkMaintenanceStatus } from './store/maintenance.store';
 import { checkBannerStatus } from './store/banner.store';
 import { SiteBanner } from './shared/components/layout/SiteBanner';
 import './i18n';
+// Poster-view fonts, self-hosted (OFL-1.1) so visitors' IPs are not sent to Google Fonts.
+import '@fontsource/eb-garamond/400.css';
+import '@fontsource/eb-garamond/600.css';
+import '@fontsource/eb-garamond/400-italic.css';
+import '@fontsource/great-vibes/400.css';
 import './index.css';
 
 // ── React Query client ─────────────────────────────────────────────────────

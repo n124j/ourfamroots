@@ -39,7 +39,7 @@ export default function MaintenancePage() {
         </p>
 
         {/* Admin access + brand */}
-        <div className="flex items-center justify-center gap-3 text-sm text-gray-400">
+        <div className="flex items-center justify-center gap-3 text-sm text-gray-500">
           <span className="font-semibold">{t('common.appName')}</span>
           <span>·</span>
           <a

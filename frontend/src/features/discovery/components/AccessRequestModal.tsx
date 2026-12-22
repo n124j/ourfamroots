@@ -86,7 +86,7 @@ export function AccessRequestModal({
                   </label>
                 ))}
               </div>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-gray-500 mt-1">
                 {role === 'EDITOR' ? t('accessRequest.editorDesc') : t('accessRequest.adminDesc')}
               </p>
             </div>
@@ -101,7 +101,7 @@ export function AccessRequestModal({
                 placeholder="Explain why you'd like access..."
                 className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"
               />
-              <p className="text-xs text-gray-400 mt-1 text-right">{message.length}/500</p>
+              <p className="text-xs text-gray-500 mt-1 text-right">{message.length}/500</p>
             </div>
 
             {error && <p className="text-xs text-red-600 mb-3">{error}</p>}

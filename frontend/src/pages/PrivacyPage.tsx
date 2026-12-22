@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { SEO } from '@shared/components/SEO';
 import { Footer } from '@shared/components/layout/Footer';
 
-const LAST_UPDATED  = 'June 3, 2026';
+const LAST_UPDATED  = 'December 22, 2026';
 const CONTACT_EMAIL = 'support@ourfamroots.com';
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
@@ -102,11 +102,15 @@ export default function PrivacyPage() {
                   <li><strong>{t('privacyPage.s2_li6_label')}</strong> {t('privacyPage.s2_li6_text')}</li>
                   <li><strong>{t('privacyPage.s2_li7_label')}</strong> {t('privacyPage.s2_li7_text')}</li>
                   <li><strong>{t('privacyPage.s2_li8_label')}</strong> {t('privacyPage.s2_li8_text')}</li>
+                  <li><strong>{t('privacyPage.s2_li10_label')}</strong> {t('privacyPage.s2_li10_text')}</li>
+                  <li><strong>{t('privacyPage.s2_li11_label')}</strong> {t('privacyPage.s2_li11_text')}</li>
+                  <li><strong>{t('privacyPage.s2_li12_label')}</strong> {t('privacyPage.s2_li12_text')}</li>
                 </ul>
 
                 <p className="mt-2"><strong>{t('privacyPage.s2_heading3')}</strong></p>
                 <ul className="list-disc pl-5 space-y-1">
                   <li><strong>{t('privacyPage.s2_li9_label')}</strong> {t('privacyPage.s2_li9_text')}</li>
+                  <li><strong>{t('privacyPage.s2_li13_label')}</strong> {t('privacyPage.s2_li13_text')}</li>
                 </ul>
               </Section>
 
@@ -128,6 +132,7 @@ export default function PrivacyPage() {
                 <ul className="list-disc pl-5 space-y-1">
                   <li><strong>{t('privacyPage.s4_li1_label')}</strong> {t('privacyPage.s4_li1_text')}</li>
                   <li><strong>{t('privacyPage.s4_li2_label')}</strong> {t('privacyPage.s4_li2_text')}</li>
+                  <li><strong>{t('privacyPage.s4_li5_label')}</strong> {t('privacyPage.s4_li5_text')}</li>
                   <li><strong>{t('privacyPage.s4_li3_label')}</strong> {t('privacyPage.s4_li3_text')}</li>
                   <li><strong>{t('privacyPage.s4_li4_label')}</strong> {t('privacyPage.s4_li4_text')}</li>
                 </ul>
@@ -168,9 +173,9 @@ export default function PrivacyPage() {
                   <table className="w-full text-xs border-collapse border border-gray-200 rounded-lg overflow-hidden">
                     <thead>
                       <tr className="bg-gray-50">
-                        <th className="text-left p-3 font-semibold text-gray-700 border-b border-gray-200">{t('privacyPage.s7_colType')}</th>
-                        <th className="text-left p-3 font-semibold text-gray-700 border-b border-gray-200">{t('privacyPage.s7_colPurpose')}</th>
-                        <th className="text-left p-3 font-semibold text-gray-700 border-b border-gray-200">{t('privacyPage.s7_colDuration')}</th>
+                        <th scope="col" className="text-left p-3 font-semibold text-gray-700 border-b border-gray-200">{t('privacyPage.s7_colType')}</th>
+                        <th scope="col" className="text-left p-3 font-semibold text-gray-700 border-b border-gray-200">{t('privacyPage.s7_colPurpose')}</th>
+                        <th scope="col" className="text-left p-3 font-semibold text-gray-700 border-b border-gray-200">{t('privacyPage.s7_colDuration')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -180,6 +185,7 @@ export default function PrivacyPage() {
                         [t('privacyPage.s7_r3_type'), t('privacyPage.s7_r3_purpose'), t('privacyPage.s7_r3_duration')],
                         [t('privacyPage.s7_r4_type'), t('privacyPage.s7_r4_purpose'), t('privacyPage.s7_r4_duration')],
                         [t('privacyPage.s7_r5_type'), t('privacyPage.s7_r5_purpose'), t('privacyPage.s7_r5_duration')],
+                        [t('privacyPage.s7_r6_type'), t('privacyPage.s7_r6_purpose'), t('privacyPage.s7_r6_duration')],
                       ] as [string, string, string][]).map(([type, purpose, duration], i) => (
                         <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
                           <td className="p-3 font-medium text-gray-800 border-b border-gray-100">{type}</td>

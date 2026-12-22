@@ -79,7 +79,7 @@ export const InviteModal = memo(({ treeId, onClose }: InviteModalProps) => {
           <h2 className="text-base font-semibold text-slate-800">{t('inviteModal.title')}</h2>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-400"
+            className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-500"
           >
             ✕
           </button>
@@ -157,7 +157,7 @@ export const InviteModal = memo(({ treeId, onClose }: InviteModalProps) => {
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1.5">
                   Personal message{' '}
-                  <span className="text-slate-400 font-normal">(optional)</span>
+                  <span className="text-slate-500 font-normal">(optional)</span>
                 </label>
                 <textarea
                   value={message}

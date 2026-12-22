@@ -83,7 +83,7 @@ function LoginModal({ onClose, onSwitchToRegister, initialError }: {
     <ModalShell onClose={onClose}>
       <div className="text-center mb-6">
         <div className="text-3xl mb-2">🌳</div>
-        <h2 className="text-xl font-bold text-slate-900">{t('auth.welcomeBack')}</h2>
+        <h2 id="auth-modal-title" className="text-xl font-bold text-slate-900">{t('auth.welcomeBack')}</h2>
         <p className="text-sm text-slate-500 mt-1">{t('auth.signInToAccount')}</p>
       </div>
 
@@ -100,7 +100,7 @@ function LoginModal({ onClose, onSwitchToRegister, initialError }: {
           <OAuthButtons dividerLabel="" next="/?auth=login" />
           <div className="relative flex items-center gap-3 my-5">
             <div className="flex-1 h-px bg-slate-200" />
-            <span className="text-xs text-slate-400 font-medium">{t('auth.orSignInWithEmail')}</span>
+            <span className="text-xs text-slate-500 font-medium">{t('auth.orSignInWithEmail')}</span>
             <div className="flex-1 h-px bg-slate-200" />
           </div>
         </>
@@ -117,8 +117,9 @@ function LoginModal({ onClose, onSwitchToRegister, initialError }: {
         className="space-y-4"
       >
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">{t('auth.email')}</label>
+          <label htmlFor="login-email" className="block text-sm font-medium text-slate-700 mb-1.5">{t('auth.email')}</label>
           <input
+            id="login-email"
             type="email"
             autoComplete="email"
             value={email}
@@ -132,7 +133,7 @@ function LoginModal({ onClose, onSwitchToRegister, initialError }: {
 
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-sm font-medium text-slate-700">{t('auth.password')}</label>
+            <label htmlFor="login-password" className="text-sm font-medium text-slate-700">{t('auth.password')}</label>
             <Link
               to="/forgot-password"
               target="_blank"
@@ -143,6 +144,7 @@ function LoginModal({ onClose, onSwitchToRegister, initialError }: {
             </Link>
           </div>
           <input
+            id="login-password"
             type="password"
             autoComplete="current-password"
             value={password}
@@ -235,7 +237,7 @@ function RegisterModal({ onClose, onSwitchToLogin, initialError }: {
       <ModalShell onClose={onClose}>
         <div className="text-center py-4">
           <div className="text-5xl mb-4">📬</div>
-          <h2 className="text-xl font-bold text-slate-900 mb-2">{t('auth.checkInbox')}</h2>
+          <h2 id="auth-modal-title" className="text-xl font-bold text-slate-900 mb-2">{t('auth.checkInbox')}</h2>
           <p className="text-sm text-slate-600 leading-relaxed mb-6"
             dangerouslySetInnerHTML={{ __html: t('auth.verificationSent', { email }) }}
           />
@@ -254,7 +256,7 @@ function RegisterModal({ onClose, onSwitchToLogin, initialError }: {
     <ModalShell onClose={onClose}>
       <div className="text-center mb-6">
         <div className="text-3xl mb-2">🌳</div>
-        <h2 className="text-xl font-bold text-slate-900">{t('auth.createFreeAccount')}</h2>
+        <h2 id="auth-modal-title" className="text-xl font-bold text-slate-900">{t('auth.createFreeAccount')}</h2>
         <p className="text-sm text-slate-500 mt-1">{t('auth.freeBeta')}</p>
       </div>
 
@@ -269,9 +271,15 @@ function RegisterModal({ onClose, onSwitchToLogin, initialError }: {
       {hasOAuthProviders && (
         <>
           <OAuthButtons dividerLabel="" next="/?auth=register" />
+          <p className="mt-3 text-xs text-slate-600 leading-snug">
+            {t('auth.oauthConsent')}{' '}
+            <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-brand-700 underline underline-offset-2">{t('auth.termsAndConditions')}</a>
+            {' · '}
+            <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-brand-700 underline underline-offset-2">{t('auth.privacyPolicy')}</a>
+          </p>
           <div className="relative flex items-center gap-3 my-5">
             <div className="flex-1 h-px bg-slate-200" />
-            <span className="text-xs text-slate-400 font-medium">{t('auth.orSignUpWithEmail')}</span>
+            <span className="text-xs text-slate-500 font-medium">{t('auth.orSignUpWithEmail')}</span>
             <div className="flex-1 h-px bg-slate-200" />
           </div>
         </>
@@ -289,8 +297,9 @@ function RegisterModal({ onClose, onSwitchToLogin, initialError }: {
       >
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">{t('auth.firstName')}</label>
+            <label htmlFor="signup-given-name" className="block text-sm font-medium text-slate-700 mb-1.5">{t('auth.firstName')}</label>
             <input
+              id="signup-given-name"
               type="text"
               autoComplete="given-name"
               value={givenName}
@@ -302,8 +311,9 @@ function RegisterModal({ onClose, onSwitchToLogin, initialError }: {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">{t('auth.lastName')}</label>
+            <label htmlFor="signup-family-name" className="block text-sm font-medium text-slate-700 mb-1.5">{t('auth.lastName')}</label>
             <input
+              id="signup-family-name"
               type="text"
               autoComplete="family-name"
               value={familyName}
@@ -316,8 +326,9 @@ function RegisterModal({ onClose, onSwitchToLogin, initialError }: {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">{t('auth.email')}</label>
+          <label htmlFor="signup-email" className="block text-sm font-medium text-slate-700 mb-1.5">{t('auth.email')}</label>
           <input
+            id="signup-email"
             type="email"
             autoComplete="email"
             value={email}
@@ -329,8 +340,9 @@ function RegisterModal({ onClose, onSwitchToLogin, initialError }: {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">{t('auth.password')}</label>
+          <label htmlFor="signup-password" className="block text-sm font-medium text-slate-700 mb-1.5">{t('auth.password')}</label>
           <input
+            id="signup-password"
             type="password"
             autoComplete="new-password"
             value={password}
@@ -343,8 +355,9 @@ function RegisterModal({ onClose, onSwitchToLogin, initialError }: {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">{t('auth.confirmPassword')}</label>
+          <label htmlFor="signup-confirm" className="block text-sm font-medium text-slate-700 mb-1.5">{t('auth.confirmPassword')}</label>
           <input
+            id="signup-confirm"
             type="password"
             autoComplete="new-password"
             value={confirm}
@@ -357,32 +370,32 @@ function RegisterModal({ onClose, onSwitchToLogin, initialError }: {
             placeholder={t('auth.reenterPassword')}
           />
           {confirm && confirm !== password && (
-            <p className="mt-1 text-xs text-red-500">{t('auth.passwordsNoMatch')}</p>
+            <p className="mt-1 text-xs text-red-600">{t('auth.passwordsNoMatch')}</p>
           )}
         </div>
 
-        {/* Terms & Conditions checkbox */}
-        <label className="flex items-start gap-2.5 cursor-pointer group">
+        {/* What the data is for + age / Terms / Privacy consent */}
+        <p className="text-xs text-slate-600 leading-snug">{t('auth.signupDataUse')}</p>
+        <div className="flex items-start gap-2.5">
           <input
+            id="signup-consent"
             type="checkbox"
             checked={termsAccepted}
             onChange={(e) => setTermsAccepted(e.target.checked)}
             required
-            className="mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-500 focus:ring-brand-500 accent-brand-500 cursor-pointer shrink-0"
+            className="mt-0.5 w-4 h-4 rounded border-slate-400 accent-brand-600 cursor-pointer shrink-0"
           />
-          <span className="text-sm text-slate-600 leading-snug">
-            {t('auth.acceptTerms')}{' '}
-            <a
-              href="/terms"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-brand-600 font-medium hover:text-brand-700 underline underline-offset-2"
-              onClick={(e) => e.stopPropagation()}
-            >
+          <label htmlFor="signup-consent" className="text-sm text-slate-700 leading-snug cursor-pointer">
+            {t('auth.consentPrefix')}{' '}
+            <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-brand-700 font-medium underline underline-offset-2">
               {t('auth.termsAndConditions')}
+            </a>{' '}
+            {t('auth.consentAnd')}{' '}
+            <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-brand-700 font-medium underline underline-offset-2">
+              {t('auth.privacyPolicy')}
             </a>
-          </span>
-        </label>
+          </label>
+        </div>
 
         {error && (
           <div className="px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
@@ -430,6 +443,33 @@ function ModalShell({ onClose, children }: { onClose: () => void; children: Reac
     return () => { document.body.style.overflow = ''; };
   }, []);
 
+  // Keyboard users: move focus into the dialog, keep Tab inside it, and give
+  // focus back to whatever opened it when it closes.
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    const card = cardRef.current;
+    if (card && !card.contains(document.activeElement)) {
+      const first = card.querySelector<HTMLElement>('input, button, a[href], select, textarea');
+      (first ?? card).focus();
+    }
+    function trap(e: KeyboardEvent) {
+      if (e.key !== 'Tab' || !cardRef.current) return;
+      const items = Array.from(cardRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ));
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    document.addEventListener('keydown', trap);
+    return () => {
+      document.removeEventListener('keydown', trap);
+      opener?.focus?.();
+    };
+  }, []);
+
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"
@@ -437,12 +477,16 @@ function ModalShell({ onClose, children }: { onClose: () => void; children: Reac
     >
       <div
         ref={cardRef}
-        className="relative w-full max-w-sm bg-white rounded-2xl shadow-xl p-7 max-h-[90vh] overflow-y-auto"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-modal-title"
+        tabIndex={-1}
+        className="relative w-full max-w-sm bg-white rounded-2xl shadow-xl p-7 max-h-[90vh] overflow-y-auto focus:outline-none"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors text-lg leading-none"
+          className="absolute top-4 right-4 w-7 h-7 flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-colors text-lg leading-none"
           aria-label="Close"
         >
           ×
@@ -909,7 +953,7 @@ function DashboardSection() {
                       style={{ background: t.roleBg, color: t.roleColor }}>{t.role}</span>
                   </div>
                   <div className="text-xs font-semibold text-gray-900 truncate mb-1">{t.name}</div>
-                  <div className="flex gap-3 pt-2 border-t border-gray-50 text-[10px] text-gray-400">
+                  <div className="flex gap-3 pt-2 border-t border-gray-50 text-[10px] text-gray-500">
                     <span><span className="font-semibold text-gray-600">{t.people}</span> people</span>
                     <span><span className="font-semibold text-gray-600">{t.members}</span> members</span>
                   </div>
@@ -951,7 +995,7 @@ function CollabSection() {
           <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
             <div className="px-5 py-4 border-b border-gray-100">
               <div className="text-sm font-bold text-gray-900">{t('landing.collabShareTitle')}</div>
-              <div className="text-xs text-gray-400 mt-0.5">{t('landing.collabShareSubtitle')}</div>
+              <div className="text-xs text-gray-500 mt-0.5">{t('landing.collabShareSubtitle')}</div>
             </div>
             <div className="p-4 space-y-2">
               {[
@@ -966,7 +1010,7 @@ function CollabSection() {
                     </div>
                     <div>
                       <div className="text-xs font-semibold text-gray-900">{m.name}</div>
-                      <div className="text-[10px] text-gray-400">{m.email}</div>
+                      <div className="text-[10px] text-gray-500">{m.email}</div>
                     </div>
                   </div>
                   <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
@@ -1186,8 +1230,8 @@ function LandingFooter() {
           </div>
         </div>
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-xs text-gray-500">{t('landing.copyright', { year: new Date().getFullYear() })}</p>
-          <p className="text-xs text-gray-600">{t('landing.betaFeedback')}</p>
+          <p className="text-xs text-gray-400">{t('landing.copyright', { year: new Date().getFullYear() })}</p>
+          <p className="text-xs text-gray-400">{t('landing.betaFeedback')}</p>
         </div>
       </div>
     </footer>

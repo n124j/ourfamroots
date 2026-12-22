@@ -128,7 +128,7 @@ const MemberRow = memo(({ member, treeId, isCurrentUser, canManage, isOwner }: M
             {member.displayName ?? member.email ?? member.userId.slice(0, 8)}
           </span>
           {isCurrentUser && (
-            <span className="text-[10px] text-slate-400">{t('membersPanel.you')}</span>
+            <span className="text-[10px] text-slate-500">{t('membersPanel.you')}</span>
           )}
         </div>
         {member.email && (
@@ -166,7 +166,7 @@ const MemberRow = memo(({ member, treeId, isCurrentUser, canManage, isOwner }: M
               </button>
               <button
                 onClick={() => setConfirmRemove(false)}
-                className="text-xs text-slate-400 hover:text-slate-600 px-1 py-1"
+                className="text-xs text-slate-500 hover:text-slate-600 px-1 py-1"
               >
                 ✕
               </button>

@@ -82,7 +82,7 @@ function NotificationItem({
         <div className="min-w-0 flex-1">
           <p className="text-sm font-medium text-gray-900 leading-snug">{n.title}</p>
           {n.body && <p className="text-xs text-gray-500 mt-0.5 leading-snug">{n.body}</p>}
-          <p className="text-[11px] text-gray-400 mt-1">{new Date(n.created_at).toLocaleString()}</p>
+          <p className="text-[11px] text-gray-500 mt-1">{new Date(n.created_at).toLocaleString()}</p>
 
           {/* Actions */}
           {n.type === 'TREE_INVITE' && !accepted && !declined && (
@@ -106,7 +106,7 @@ function NotificationItem({
             <p className="text-xs text-green-600 mt-1 font-medium">{t('notif.acceptedOpening')}</p>
           )}
           {n.type === 'TREE_INVITE' && declined && (
-            <p className="text-xs text-gray-400 mt-1">{t('notif.invitationDeclined')}</p>
+            <p className="text-xs text-gray-500 mt-1">{t('notif.invitationDeclined')}</p>
           )}
 
           {/* Namespace invite — accepting moves the account & revokes sessions,
@@ -144,7 +144,7 @@ function NotificationItem({
             </div>
           )}
           {n.type === 'NAMESPACE_INVITE' && declined && (
-            <p className="text-xs text-gray-400 mt-1">{t('notif.invitationDeclined')}</p>
+            <p className="text-xs text-gray-500 mt-1">{t('notif.invitationDeclined')}</p>
           )}
           {n.type === 'TREE_SHARED' && n.data.tree_id && (
             <button

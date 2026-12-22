@@ -128,7 +128,7 @@ export function SearchableCombobox<T extends ComboboxItem>({
             </button>
           ))}
           {items.length === 0 && !loading && (
-            <p className="px-3 py-2 text-sm text-gray-400">{noResultsLabel}</p>
+            <p className="px-3 py-2 text-sm text-gray-500">{noResultsLabel}</p>
           )}
           {loading && (
             <div className="flex justify-center py-2">

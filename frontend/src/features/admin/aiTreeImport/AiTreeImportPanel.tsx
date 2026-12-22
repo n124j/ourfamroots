@@ -89,7 +89,7 @@ export function AiTreeImportPanel() {
           }`}
         >
           <span className="text-sm text-gray-600">Drag & drop a family-tree screenshot here, or click to browse</span>
-          <span className="text-xs text-gray-400">JPEG, PNG, or WebP</span>
+          <span className="text-xs text-gray-500">JPEG, PNG, or WebP</span>
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp"

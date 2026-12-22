@@ -147,7 +147,7 @@ export default function ReportsPage() {
           </div>
 
           {trees.length === 0 ? (
-            <div className="text-center py-20 text-gray-400">
+            <div className="text-center py-20 text-gray-500">
               <div className="text-5xl mb-4">📊</div>
               <p className="text-lg font-medium text-gray-600">{t('reportsPage.noDataYet')}</p>
               <p className="text-sm mt-1">{t('reportsPage.createTreeToSee')}</p>
@@ -160,7 +160,7 @@ export default function ReportsPage() {
               <div className="flex flex-col sm:flex-row gap-2 mb-3">
                 {/* Search */}
                 <div className="relative flex-1">
-                  <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"
+                  <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none"
                     fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <circle cx="11" cy="11" r="7" />
                     <path d="M21 21l-4.35-4.35" strokeLinecap="round" />
@@ -208,7 +208,7 @@ export default function ReportsPage() {
 
               {/* Result count + clear */}
               <div className="flex items-center gap-3 mb-2 min-h-[1.25rem]">
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-gray-500">
                   {hasActiveFilter
                     ? `${filtered.length} / ${trees.length} ${t('common.trees')}`
                     : `${trees.length} ${t('common.trees')}`}
@@ -224,7 +224,7 @@ export default function ReportsPage() {
               {/* Table */}
               <div className="rounded-xl border overflow-hidden overflow-x-auto" style={{ background: 'var(--portal-card-bg)', borderColor: 'var(--portal-border)' }}>
                 {filtered.length === 0 ? (
-                  <div className="text-center py-12 text-gray-400">
+                  <div className="text-center py-12 text-gray-500">
                     <p className="text-sm">{t('reportsPage.noTreesMatch')}</p>
                     <button onClick={clearFilters}
                       className="mt-2 text-xs text-brand-600 hover:underline">
@@ -271,7 +271,7 @@ export default function ReportsPage() {
                               {tree.name}
                             </Link>
                             {tree.description && (
-                              <p className="text-xs text-gray-400 mt-0.5 truncate max-w-xs">{tree.description}</p>
+                              <p className="text-xs text-gray-500 mt-0.5 truncate max-w-xs">{tree.description}</p>
                             )}
                           </td>
                           <td className="px-5 py-3 text-gray-500 whitespace-nowrap">
@@ -302,7 +302,7 @@ export default function ReportsPage() {
                     </button>
                     {pageRange(safePage, totalPages).map((p, i) =>
                       p === '…' ? (
-                        <span key={`e${i}`} className="w-8 text-center text-gray-400 text-sm select-none">…</span>
+                        <span key={`e${i}`} className="w-8 text-center text-gray-500 text-sm select-none">…</span>
                       ) : (
                         <button
                           key={p}

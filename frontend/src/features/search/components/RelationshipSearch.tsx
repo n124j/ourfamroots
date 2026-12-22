@@ -83,7 +83,7 @@ export function RelationshipSearch({ trees }: Props) {
       {(person1 || person2) && (
         <div className="flex items-center gap-3 -mt-2">
           <div className="flex-1 h-px bg-gray-200" />
-          <span className="text-xs text-gray-400 font-medium">{t('relationshipSearch.vs')}</span>
+          <span className="text-xs text-gray-500 font-medium">{t('relationshipSearch.vs')}</span>
           <div className="flex-1 h-px bg-gray-200" />
         </div>
       )}
@@ -154,7 +154,7 @@ function PersonPicker({
           </p>
           <button
             onClick={() => onChange(null)}
-            className="text-gray-400 hover:text-gray-700 flex-shrink-0 leading-none"
+            className="text-gray-500 hover:text-gray-700 flex-shrink-0 leading-none"
             title="Clear"
           >
             ✕
@@ -183,9 +183,9 @@ function PersonPicker({
         {open && debounced.length >= 2 && (
           <div className="absolute z-50 mt-1 w-full rounded-lg border border-gray-200 bg-white py-1 shadow-lg">
             {isFetching ? (
-              <p className="px-4 py-3 text-sm text-gray-400">{t('relationshipSearch.searching')}</p>
+              <p className="px-4 py-3 text-sm text-gray-500">{t('relationshipSearch.searching')}</p>
             ) : hits.length === 0 ? (
-              <p className="px-4 py-3 text-sm text-gray-400">{t('relationshipSearch.noResults')}</p>
+              <p className="px-4 py-3 text-sm text-gray-500">{t('relationshipSearch.noResults')}</p>
             ) : (
               hits.map((hit) => (
                 <button
@@ -222,7 +222,7 @@ function RelationshipResult({
       <div className="rounded-xl border border-dashed border-gray-300 py-12 text-center">
         <div className="text-3xl mb-3">🔍</div>
         <p className="font-medium text-gray-700">{t('relationshipSearch.noConnection')}</p>
-        <p className="text-sm text-gray-400 mt-1">
+        <p className="text-sm text-gray-500 mt-1">
           {t('relationshipSearch.notConnected', { name1, name2 })}
         </p>
       </div>
@@ -251,7 +251,7 @@ function RelationshipResult({
       {/* Connection path (horizontal chain) */}
       {rel.path.length > 0 && (
         <div className="px-5 py-5 border-b border-gray-100">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
             {t('relationshipSearch.connectionPath')}
           </p>
           <div className="flex flex-wrap items-center gap-2">
@@ -266,7 +266,7 @@ function RelationshipResult({
                   </span>
                 </div>
                 {i < rel.path.length - 1 && (
-                  <svg className="h-4 w-4 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="h-4 w-4 text-gray-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 )}
@@ -279,7 +279,7 @@ function RelationshipResult({
       {/* Tree structure view */}
       {rel.path.length > 0 && (
         <div className="px-5 py-6">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-5">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-5">
             {t('relationshipSearch.familyTreeStructure')}
           </p>
           <RelationshipTreeView path={rel.path} edgeLabels={rel.edge_labels ?? []} />
@@ -338,7 +338,7 @@ function BranchConnector({ label }: { label: string }) {
       <div className="w-px h-3 bg-gray-300" />
       <div className="flex items-center gap-1">
         <span style={{ color: e.color, fontSize: 13, lineHeight: 1 }}>{e.icon}</span>
-        <span className="text-[10px] text-gray-400">{t(e.labelKey)}</span>
+        <span className="text-[10px] text-gray-500">{t(e.labelKey)}</span>
       </div>
       <div className="w-px h-3 bg-gray-300" />
     </div>
@@ -384,7 +384,7 @@ function RelationshipTreeView({
       <div className="flex items-center justify-center gap-4">
         <PersonBubble step={path[0]} highlight="start" />
         <div className="flex flex-col items-center gap-0.5">
-          <span className="text-[10px] text-gray-400">{t(e.labelKey)}</span>
+          <span className="text-[10px] text-gray-500">{t(e.labelKey)}</span>
           <span style={{ color: e.color, fontSize: 20 }}>{e.icon}</span>
         </div>
         <PersonBubble step={path[1]} highlight="end" />

@@ -190,7 +190,7 @@ export function ChangeRequestReviewModal({ treeId, requestId, onClose, onResolve
                 {t('changeRequest.viewInTree')}
               </button>
             )}
-            <button onClick={onClose} className="text-slate-400 hover:text-slate-700 text-xl leading-none">✕</button>
+            <button onClick={onClose} className="text-slate-500 hover:text-slate-700 text-xl leading-none">✕</button>
           </div>
         </div>
 
@@ -201,7 +201,7 @@ export function ChangeRequestReviewModal({ treeId, requestId, onClose, onResolve
         ) : (
           <div className="flex-1 overflow-y-auto min-h-0 px-6 py-4 space-y-5">
             {!hasChanges && (
-              <p className="text-sm text-slate-400 text-center py-6">{t('changeRequest.noChanges')}</p>
+              <p className="text-sm text-slate-500 text-center py-6">{t('changeRequest.noChanges')}</p>
             )}
 
             {relParts.length > 0 && (
@@ -328,7 +328,7 @@ export function ChangeRequestReviewModal({ treeId, requestId, onClose, onResolve
                 <button
                   type="button"
                   onClick={() => setShowJson((v) => !v)}
-                  className="text-xs text-slate-400 hover:text-slate-600 underline"
+                  className="text-xs text-slate-500 hover:text-slate-600 underline"
                 >
                   {showJson ? t('changeRequest.hideJson') : t('changeRequest.viewJson')}
                 </button>

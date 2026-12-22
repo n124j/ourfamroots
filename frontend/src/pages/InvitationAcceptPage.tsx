@@ -116,7 +116,7 @@ export default function InvitationAcceptPage() {
             >
               {t('invitationAccept.signInButton')}
             </a>
-            <p className="text-xs text-slate-400 mt-4">
+            <p className="text-xs text-slate-500 mt-4">
               {t('invitationAccept.noAccount')}{' '}
               <a
                 href={`/register?next=${encodeURIComponent(`/invitations/accept?token=${token}`)}`}

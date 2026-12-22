@@ -215,7 +215,7 @@ function NamespaceFilterCombobox({
   return (
     <SearchableCombobox<NamespaceSummary>
       fetchPage={fetchPage}
-      renderOption={(ns) => <>{ns.name} <span className="text-gray-400">/{ns.slug}</span></>}
+      renderOption={(ns) => <>{ns.name} <span className="text-gray-500">/{ns.slug}</span></>}
       getLabel={(ns) => ns.name}
       selected={selected}
       onSelect={onSelect}
@@ -358,7 +358,7 @@ export default function ActivityPage() {
       <div className="flex flex-wrap gap-3 mb-4">
         {/* Search */}
         <div className="relative flex-1 min-w-48">
-          <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+          <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"
             fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
               d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -449,7 +449,7 @@ export default function ActivityPage() {
             <div className="w-7 h-7 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
           </div>
         ) : data?.items.length === 0 ? (
-          <div className="text-center py-16 text-gray-400">
+          <div className="text-center py-16 text-gray-500">
             <p className="text-sm">{t('activityPage.noActivity')}</p>
           </div>
         ) : (
@@ -499,11 +499,11 @@ export default function ActivityPage() {
                     <td className="px-4 py-3 text-gray-700">
                       {item.entity_display_name ? (
                         <span>
-                          <span className="text-xs text-gray-400 mr-1">{item.entity_type}</span>
+                          <span className="text-xs text-gray-500 mr-1">{item.entity_type}</span>
                           {item.entity_display_name}
                         </span>
                       ) : item.entity_type ? (
-                        <span className="text-xs text-gray-400">{item.entity_type}</span>
+                        <span className="text-xs text-gray-500">{item.entity_type}</span>
                       ) : '—'}
                     </td>
                     <td className="px-4 py-3 text-gray-600 text-xs">
@@ -514,12 +514,12 @@ export default function ActivityPage() {
                         {item.namespace ? (
                           <>
                             {item.namespace.name}
-                            <span className="text-gray-400">/{item.namespace.slug}</span>
+                            <span className="text-gray-500">/{item.namespace.slug}</span>
                           </>
                         ) : '—'}
                       </td>
                     )}
-                    <td className="px-4 py-3 text-xs text-gray-400 font-mono">
+                    <td className="px-4 py-3 text-xs text-gray-500 font-mono">
                       {item.ip_address ?? '—'}
                     </td>
                   </tr>
@@ -558,7 +558,7 @@ export default function ActivityPage() {
                 const mid = [1, -1, page - 1, page, page + 1, -1, total];
                 p = mid[i];
               }
-              if (p === -1) return <span key={`e${i}`} className="text-gray-400 px-1">…</span>;
+              if (p === -1) return <span key={`e${i}`} className="text-gray-500 px-1">…</span>;
               return (
                 <button
                   key={p}

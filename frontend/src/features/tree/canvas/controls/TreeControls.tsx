@@ -248,7 +248,7 @@ const ToolbarDropdown = memo(({ icon, title, items, activeId, onSelect, isActive
               ].join(' ')}
             >
               <div className="font-medium">{item.label}</div>
-              <div className="text-xs text-slate-400 mt-0.5">{item.description}</div>
+              <div className="text-xs text-slate-500 mt-0.5">{item.description}</div>
             </button>
           ))}
         </div>

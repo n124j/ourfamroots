@@ -34,7 +34,7 @@ export function SearchResultList({ treeId }: Props) {
 
   if (!q) {
     return (
-      <div className="flex flex-col items-center gap-3 py-16 text-gray-400">
+      <div className="flex flex-col items-center gap-3 py-16 text-gray-500">
         <SearchEmptyIcon />
         <p className="text-sm">{t('searchPage.enterName')}</p>
       </div>
@@ -48,7 +48,7 @@ export function SearchResultList({ treeId }: Props) {
         <h2 className="text-lg font-semibold text-gray-900">
           {isFetching ? t('searchPage.searching') : t('searchPage.resultsFor', { count: data?.total ?? 0, query: q })}
           {data && (
-            <span className="ml-2 text-xs font-normal text-gray-400">
+            <span className="ml-2 text-xs font-normal text-gray-500">
               ({data.took_ms} ms)
             </span>
           )}
@@ -72,7 +72,7 @@ export function SearchResultList({ treeId }: Props) {
 
       {/* Results */}
       {isError && (
-        <p className="text-sm text-red-500">Search failed. Please try again.</p>
+        <p className="text-sm text-red-600">Search failed. Please try again.</p>
       )}
 
       {data?.hits.length === 0 && !isFetching && (

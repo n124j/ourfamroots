@@ -173,11 +173,11 @@ export function MergeRequestModal({
               {[1, 2, 3].map((s) => (
                 <div key={s} className="flex items-center gap-2 flex-1">
                   <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-medium ${
-                    step >= s ? 'bg-brand-500 text-white' : 'bg-gray-100 text-gray-400'
+                    step >= s ? 'bg-brand-500 text-white' : 'bg-gray-100 text-gray-500'
                   }`}>
                     {s}
                   </div>
-                  <span className={`text-xs ${step >= s ? 'text-gray-700' : 'text-gray-400'}`}>
+                  <span className={`text-xs ${step >= s ? 'text-gray-700' : 'text-gray-500'}`}>
                     {s === 1 ? 'Your tree' : s === 2 ? 'Pivot persons' : 'Details'}
                   </span>
                 </div>
@@ -189,7 +189,7 @@ export function MergeRequestModal({
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">Select your tree to merge</label>
                 {myTrees.length === 0 ? (
-                  <p className="text-sm text-gray-400 py-4">You don't own any trees yet.</p>
+                  <p className="text-sm text-gray-500 py-4">You don't own any trees yet.</p>
                 ) : (
                   <div className="space-y-2 max-h-48 overflow-y-auto">
                     {myTrees.map((t) => (
@@ -222,7 +222,7 @@ export function MergeRequestModal({
                   <label className="block text-sm font-medium text-gray-700 mb-1">
                     Common person in your tree
                   </label>
-                  <p className="text-xs text-gray-400 mb-2">
+                  <p className="text-xs text-gray-500 mb-2">
                     The person who exists in both trees (the merge point)
                   </p>
                   <input
@@ -233,7 +233,7 @@ export function MergeRequestModal({
                     className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 mb-2 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                   {loadingPersons ? (
-                    <p className="text-xs text-gray-400 py-2">Loading...</p>
+                    <p className="text-xs text-gray-500 py-2">Loading...</p>
                   ) : (
                     <div className="max-h-32 overflow-y-auto space-y-1">
                       {filterPersons(sourcePersons, sourceSearch).slice(0, 50).map((p) => (

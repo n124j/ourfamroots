@@ -21,10 +21,10 @@ function StrengthBar({ password, t }: { password: string; t: (key: string) => st
           <div key={i} className={`h-1 flex-1 rounded-full transition-colors ${i <= score ? colors[score] : 'bg-slate-200'}`} />
         ))}
       </div>
-      <p className={`text-xs ${score < 3 ? 'text-slate-400' : 'text-green-600'}`}>
+      <p className={`text-xs ${score < 3 ? 'text-slate-500' : 'text-green-600'}`}>
         {labels[score]}
         {score < 3 && (
-          <span className="ml-1 text-slate-400">
+          <span className="ml-1 text-slate-500">
             · {t('resetPasswordPage.needs')} {[!hasLength && t('resetPasswordPage.chars8'), !hasUpper && t('resetPasswordPage.uppercase'), !hasDigit && t('resetPasswordPage.aNumber')].filter(Boolean).join(', ')}
           </span>
         )}
@@ -159,7 +159,7 @@ export default function ResetPasswordPage() {
                   placeholder="Re-enter password"
                 />
                 {!passwordsMatch && (
-                  <p className="mt-1 text-xs text-red-500">{t('resetPasswordPage.passwordsNoMatch')}</p>
+                  <p className="mt-1 text-xs text-red-600">{t('resetPasswordPage.passwordsNoMatch')}</p>
                 )}
               </div>
 

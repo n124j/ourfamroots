@@ -76,7 +76,7 @@ export function AddRelationshipModal({
     >
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
         <h2 className="font-bold text-slate-900 mb-0.5">{t('treeForm.addRelationship')}</h2>
-        {anchorName && <p className="text-xs text-slate-400 mb-4">for {anchorName}</p>}
+        {anchorName && <p className="text-xs text-slate-500 mb-4">for {anchorName}</p>}
 
         <div className="space-y-3">
           <div>
@@ -117,7 +117,7 @@ export function AddRelationshipModal({
           />
           <div className="max-h-52 overflow-y-auto rounded-lg border border-slate-200 divide-y divide-slate-100">
             {filtered.length === 0 && (
-              <p className="px-3 py-4 text-xs text-slate-400 text-center">
+              <p className="px-3 py-4 text-xs text-slate-500 text-center">
                 {candidates.length === 0 ? t('treeForm.noOtherMembers') : t('treeForm.noMatches')}
               </p>
             )}

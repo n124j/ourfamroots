@@ -60,13 +60,13 @@ const SnapshotModal = memo(
             <h3 className="text-sm font-semibold text-slate-800">
               {t('versionHistory.version')} {version.versionNumber}
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5">
               {new Date(version.createdAt).toLocaleString()}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-400"
+            className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-500"
           >
             ✕
           </button>
@@ -132,7 +132,7 @@ const VersionRow = memo(({ version, isLatest, treeId, personId, onRestored }: Ve
               </span>
             )}
           </div>
-          <div className="text-[11px] text-slate-400 mt-0.5">
+          <div className="text-[11px] text-slate-500 mt-0.5">
             {new Date(version.createdAt).toLocaleString(undefined, {
               dateStyle: 'short', timeStyle: 'short',
             })}
@@ -160,7 +160,7 @@ const VersionRow = memo(({ version, isLatest, treeId, personId, onRestored }: Ve
                     </button>
                     <button
                       onClick={() => setConfirmRestore(false)}
-                      className="text-[11px] text-slate-400 hover:text-slate-500"
+                      className="text-[11px] text-slate-500 hover:text-slate-500"
                     >
                       {t('common.cancel')}
                     </button>
@@ -219,13 +219,13 @@ export const VersionHistoryDrawer = memo(
           <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200">
             <div>
               <h2 className="text-sm font-semibold text-slate-800">{t('versionHistory.version')}</h2>
-              <p className="text-xs text-slate-400 mt-0.5 truncate max-w-[200px]">
+              <p className="text-xs text-slate-500 mt-0.5 truncate max-w-[200px]">
                 {personName}
               </p>
             </div>
             <button
               onClick={onClose}
-              className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-400"
+              className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-500"
             >
               ✕
             </button>
@@ -246,7 +246,7 @@ export const VersionHistoryDrawer = memo(
                 ))}
               </div>
             ) : versions.length === 0 ? (
-              <div className="py-12 text-center text-sm text-slate-400">
+              <div className="py-12 text-center text-sm text-slate-500">
                 No version history yet
               </div>
             ) : (
@@ -267,7 +267,7 @@ export const VersionHistoryDrawer = memo(
 
           {/* Footer note */}
           <div className="px-5 py-3 border-t border-slate-100">
-            <p className="text-[10px] text-slate-400">
+            <p className="text-[10px] text-slate-500">
               Showing last {versions.length} version{versions.length !== 1 ? 's' : ''}.
               Restoring a version creates a new version entry.
             </p>

@@ -1114,7 +1114,7 @@ function TreeCanvasInner({ graph, isLoading, onPersonSelect, onFamilyGroupSelect
         )}
 
         {!isPdfMode && (
-          <div className="absolute bottom-4 left-4 z-10 text-xs text-slate-400 bg-white/80 px-2 py-1 rounded-lg border border-slate-200">
+          <div className="absolute bottom-4 left-4 z-10 text-xs text-slate-500 bg-white/80 px-2 py-1 rounded-lg border border-slate-200">
             {t('legend.peopleVisible', {
               total: graph.persons.length,
               visible: graph.persons.filter((p) => visibleNodeIds.has(p.id)).length,

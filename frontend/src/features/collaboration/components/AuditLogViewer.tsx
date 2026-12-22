@@ -143,7 +143,7 @@ export const AuditLogViewer = memo(({ treeId }: AuditLogViewerProps) => {
           ))}
         </select>
         {isFetching && (
-          <span className="text-xs text-slate-400 animate-pulse">Refreshing…</span>
+          <span className="text-xs text-slate-500 animate-pulse">Refreshing…</span>
         )}
       </div>
 
@@ -165,7 +165,7 @@ export const AuditLogViewer = memo(({ treeId }: AuditLogViewerProps) => {
               : entries.length === 0
               ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-12 text-center text-sm text-slate-400">
+                  <td colSpan={5} className="px-4 py-12 text-center text-sm text-slate-500">
                     No audit entries found
                   </td>
                 </tr>
@@ -188,7 +188,7 @@ export const AuditLogViewer = memo(({ treeId }: AuditLogViewerProps) => {
                   <td className="px-4 py-3 text-xs text-slate-600">
                     <div className="font-medium">{entry.entityType}</div>
                     {entry.entityDisplayName && (
-                      <div className="text-slate-400 truncate max-w-[180px]">
+                      <div className="text-slate-500 truncate max-w-[180px]">
                         {entry.entityDisplayName}
                       </div>
                     )}
@@ -205,7 +205,7 @@ export const AuditLogViewer = memo(({ treeId }: AuditLogViewerProps) => {
 
       {/* Pagination */}
       <div className="flex items-center justify-between">
-        <span className="text-xs text-slate-400">
+        <span className="text-xs text-slate-500">
           Page {page + 1}
         </span>
         <div className="flex gap-2">

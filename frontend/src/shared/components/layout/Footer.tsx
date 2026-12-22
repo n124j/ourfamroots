@@ -21,7 +21,7 @@ export function Footer() {
           </nav>
 
           {/* Copyright */}
-          <p className="text-xs text-gray-400 shrink-0">
+          <p className="text-xs text-gray-500 shrink-0">
             {t('footer.copyright', { year: new Date().getFullYear() })}
           </p>
 

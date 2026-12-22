@@ -161,7 +161,7 @@ export default function LoginPage() {
               <OAuthButtons dividerLabel="" next="/login" />
               <div className="relative flex items-center gap-3 my-5">
                 <div className="flex-1 h-px bg-slate-200" />
-                <span className="text-xs text-slate-400 font-medium">{t('auth.orSignInWithEmail')}</span>
+                <span className="text-xs text-slate-500 font-medium">{t('auth.orSignInWithEmail')}</span>
                 <div className="flex-1 h-px bg-slate-200" />
               </div>
             </>

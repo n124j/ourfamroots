@@ -142,7 +142,7 @@ export function AuditLogModal({ treeId, onClose }: Props) {
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
           <h2 className="font-bold text-slate-900">{t('auditLog.title')}</h2>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-700 text-xl leading-none">✕</button>
+          <button onClick={onClose} className="text-slate-500 hover:text-slate-700 text-xl leading-none">✕</button>
         </div>
 
         {/* Entries */}
@@ -154,7 +154,7 @@ export function AuditLogModal({ treeId, onClose }: Props) {
           )}
 
           {!isLoading && entries.length === 0 && (
-            <div className="flex flex-col items-center gap-2 py-16 text-slate-400">
+            <div className="flex flex-col items-center gap-2 py-16 text-slate-500">
               <svg className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
                   d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -186,7 +186,7 @@ export function AuditLogModal({ treeId, onClose }: Props) {
                         <span className="text-slate-500">{e.actor_display_name}</span>
                       </p>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="text-xs text-slate-400" title={new Date(e.occurred_at).toLocaleString()}>
+                        <span className="text-xs text-slate-500" title={new Date(e.occurred_at).toLocaleString()}>
                           {relativeTime(e.occurred_at)}
                         </span>
                         {hasDiff && (
@@ -269,7 +269,7 @@ export function AuditLogModal({ treeId, onClose }: Props) {
           >
             ← Newer
           </button>
-          <span className="text-xs text-slate-400">Page {page + 1}</span>
+          <span className="text-xs text-slate-500">Page {page + 1}</span>
           <button
             onClick={() => setPage((p) => p + 1)}
             disabled={entries.length < limit || isFetching}

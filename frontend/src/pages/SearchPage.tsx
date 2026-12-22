@@ -80,7 +80,7 @@ export default function SearchPage() {
         <>
           <div className="flex flex-col sm:flex-row gap-2 mb-4 md:mb-6">
             <div className="relative flex-1">
-              <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+              <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 pointer-events-none" />
               <input
                 type="search"
                 value={urlQ}
@@ -116,7 +116,7 @@ export default function SearchPage() {
       {tab === 'trees' && (
         <>
           <div className="relative mb-6">
-            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 pointer-events-none" />
             <input
               type="search"
               value={treeFilter}
@@ -137,7 +137,7 @@ export default function SearchPage() {
           )}
 
           {!treesLoading && filteredTrees?.length === 0 && (
-            <div className="flex flex-col items-center gap-3 py-16 text-gray-400">
+            <div className="flex flex-col items-center gap-3 py-16 text-gray-500">
               <TreeIcon />
               <p className="text-sm">
                 {treeFilter ? t('searchPage.noTreesMatching', { query: treeFilter }) : t('searchPage.noFamilyTreesYet')}
@@ -159,7 +159,7 @@ export default function SearchPage() {
                       {tree.description && (
                         <p className="text-sm text-gray-500 mt-0.5 truncate">{tree.description}</p>
                       )}
-                      <p className="text-xs text-gray-400 mt-0.5">
+                      <p className="text-xs text-gray-500 mt-0.5">
                         {tree.person_count} {tree.person_count === 1 ? t('searchPage.person') : t('common.people')}
                         {' · '}
                         {tree.member_count} {tree.member_count === 1 ? t('searchPage.collaborator') : t('searchPage.collaborators')}
@@ -167,7 +167,7 @@ export default function SearchPage() {
                         {t('roles.' + tree.role, { defaultValue: tree.role })}
                       </p>
                     </div>
-                    <ChevronIcon className="h-4 w-4 text-gray-400 flex-shrink-0" />
+                    <ChevronIcon className="h-4 w-4 text-gray-500 flex-shrink-0" />
                   </Link>
                 </li>
               ))}

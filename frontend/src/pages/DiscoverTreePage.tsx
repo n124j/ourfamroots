@@ -116,7 +116,7 @@ export default function DiscoverTreePage() {
           <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
             Searchable
           </span>
-          <span className="hidden sm:inline text-xs text-gray-400">
+          <span className="hidden sm:inline text-xs text-gray-500">
             {personCount} {personCount === 1 ? 'person' : 'people'}
           </span>
         </div>

@@ -189,7 +189,7 @@ export function TreeCard({ tree, onEdit, onDelete, onShare, onTogglePin, onHide 
         <div className="absolute bottom-3 right-3" ref={menuRef}>
           <button
             onClick={(e) => { e.preventDefault(); setMenuOpen((v) => !v); }}
-            className="w-7 h-7 flex items-center justify-center rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
+            className="w-7 h-7 flex items-center justify-center rounded-lg text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-colors sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
             title="Tree options"
           >
             ⋯
@@ -671,7 +671,7 @@ export default function DashboardPage() {
       {!loading && !error && trees.length > 0 && (
         <div className="relative mb-5 max-w-sm">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
             <circle cx="7" cy="7" r="5.5" />
             <line x1="11" y1="11" x2="15" y2="15" strokeLinecap="round" />
           </svg>
@@ -687,7 +687,7 @@ export default function DashboardPage() {
             <button
               onClick={() => handleSearchChange('')}
               title="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 leading-none"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600 leading-none"
             >
               ×
             </button>
@@ -708,7 +708,7 @@ export default function DashboardPage() {
       )}
 
       {!loading && !error && trees.length === 0 && (
-        <div className="text-center py-20 text-gray-400">
+        <div className="text-center py-20 text-gray-500">
           <div className="text-5xl mb-4">🌳</div>
           <p className="text-lg font-medium text-gray-600">{t('dashboard.noTreesYet')}</p>
           <p className="text-sm mt-1">{t('dashboard.createFirstTree')}</p>
@@ -716,7 +716,7 @@ export default function DashboardPage() {
       )}
 
       {!loading && !error && trees.length > 0 && sortedTrees.length === 0 && (
-        <div className="text-center py-20 text-gray-400">
+        <div className="text-center py-20 text-gray-500">
           <div className="text-5xl mb-4">🔍</div>
           <p className="text-lg font-medium text-gray-600">{t('dashboard.noTreesMatch', { query: search.trim() })}</p>
           <p className="text-sm mt-1">{t('dashboard.tryDifferent')}</p>
@@ -779,7 +779,7 @@ export default function DashboardPage() {
             <form onSubmit={handleCreateTree} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  {t('dashboard.name')} <span className="text-red-500">*</span>
+                  {t('dashboard.name')} <span className="text-red-600">*</span>
                 </label>
                 <input
                   autoFocus
@@ -829,7 +829,7 @@ export default function DashboardPage() {
             <form onSubmit={handleGedcomImportConfirm} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Tree name <span className="text-red-500">*</span>
+                  Tree name <span className="text-red-600">*</span>
                 </label>
                 <input
                   autoFocus
@@ -917,7 +917,7 @@ export default function DashboardPage() {
                         type="button"
                         onClick={handleRemoveTreePhoto}
                         disabled={uploadingPhoto}
-                        className="text-sm text-red-500 hover:text-red-600 disabled:opacity-50"
+                        className="text-sm text-red-600 hover:text-red-600 disabled:opacity-50"
                       >
                         {t('dashboard.removePhoto')}
                       </button>
@@ -937,7 +937,7 @@ export default function DashboardPage() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  {t('dashboard.coverIcon')} <span className="text-gray-400 font-normal">{t('dashboard.coverIconHint')}</span>
+                  {t('dashboard.coverIcon')} <span className="text-gray-500 font-normal">{t('dashboard.coverIconHint')}</span>
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {TREE_COVER_PRESETS.map((emoji) => (
@@ -1243,7 +1243,7 @@ function ShareTreeModal({
         {/* Header */}
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
           <h2 className="text-lg font-semibold text-gray-900">{t('dashboard.shareTitle', { name: tree.name })}</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 text-xl leading-none">×</button>
+          <button onClick={onClose} className="text-gray-500 hover:text-gray-600 text-xl leading-none">×</button>
         </div>
 
         {error && (
@@ -1304,7 +1304,7 @@ function ShareTreeModal({
                             <div className="w-5 h-5 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
                           </div>
                         ) : pickerUsers.length === 0 ? (
-                          <p className="px-3 py-4 text-sm text-center text-gray-400">{t('dashboard.allUsersAreMembers')}</p>
+                          <p className="px-3 py-4 text-sm text-center text-gray-500">{t('dashboard.allUsersAreMembers')}</p>
                         ) : (
                           pickerUsers.map((u) => (
                             <label key={u.id} className="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 cursor-pointer transition-colors">
@@ -1316,13 +1316,13 @@ function ShareTreeModal({
                               />
                               <div className="min-w-0">
                                 <div className="text-sm text-gray-800 truncate">{u.display_name}</div>
-                                <div className="text-xs text-gray-400 truncate">{u.email}</div>
+                                <div className="text-xs text-gray-500 truncate">{u.email}</div>
                               </div>
                             </label>
                           ))
                         )}
                       </div>
-                      <div className="px-3 py-1.5 border-t border-gray-100 text-xs text-gray-400">
+                      <div className="px-3 py-1.5 border-t border-gray-100 text-xs text-gray-500">
                         {t('dashboard.usersSelected', { selected: selectedUserIds.size, total: pickerUsers.length })}
                       </div>
                     </div>
@@ -1513,7 +1513,7 @@ function ShareTreeModal({
           <div className="px-6 py-4 border-t border-gray-100">
             <p className="text-sm font-medium text-gray-700 mb-3">
               {t('dashboard.pendingRequests')}
-              <span className="ml-1.5 text-xs font-normal text-gray-400">
+              <span className="ml-1.5 text-xs font-normal text-gray-500">
                 ({accessRequests.length + mergeRequests.length})
               </span>
             </p>
@@ -1575,7 +1575,7 @@ function ShareTreeModal({
                         <> &middot; {t('dashboard.pivot')}: {mr.source_pivot_name} = {mr.target_pivot_name}</>
                       )}
                     </p>
-                    {mr.message && <p className="text-xs text-gray-400 mt-0.5 truncate">"{mr.message}"</p>}
+                    {mr.message && <p className="text-xs text-gray-500 mt-0.5 truncate">"{mr.message}"</p>}
                   </div>
                   <div className="flex gap-1.5 shrink-0">
                     <button

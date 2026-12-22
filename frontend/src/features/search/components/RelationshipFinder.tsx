@@ -61,7 +61,7 @@ export function RelationshipFinder({ treeId, defaultPersonId, defaultPersonName 
       )}
 
       {isError && (
-        <p className="text-sm text-red-500">Could not compute relationship. Please try again.</p>
+        <p className="text-sm text-red-600">Could not compute relationship. Please try again.</p>
       )}
 
       {data && !isFetching && (

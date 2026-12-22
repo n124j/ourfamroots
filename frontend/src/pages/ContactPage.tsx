@@ -169,19 +169,22 @@ export default function ContactPage() {
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                  <form onSubmit={handleSubmit} className="space-y-5">
                     <h2 className="text-lg font-bold text-gray-900 mb-1">{t('contactPage.sendMessage')}</h2>
-                    <p className="text-sm text-gray-500 mb-4">{t('contactPage.fieldsRequired')} <span className="text-red-500">*</span> {t('contactPage.areRequired')}</p>
+                    <p className="text-sm text-gray-500 mb-4">{t('contactPage.fieldsRequired')} <span className="text-red-600" aria-hidden="true">*</span> {t('contactPage.areRequired')}</p>
 
                     {/* Name + Email row */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                          {t('contactPage.fullName')} <span className="text-red-500">*</span>
+                        <label htmlFor="contact-name" className="block text-sm font-medium text-gray-700 mb-1.5">
+                          {t('contactPage.fullName')} <span className="text-red-600" aria-hidden="true">*</span>
                         </label>
                         <input
+                          id="contact-name"
                           type="text"
                           value={name}
+                          maxLength={200}
+                          autoComplete="name"
                           onChange={(e) => setName(e.target.value)}
                           required
                           placeholder="Alice Johnson"
@@ -189,12 +192,14 @@ export default function ContactPage() {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                          {t('contactPage.emailAddress')} <span className="text-red-500">*</span>
+                        <label htmlFor="contact-email" className="block text-sm font-medium text-gray-700 mb-1.5">
+                          {t('contactPage.emailAddress')} <span className="text-red-600" aria-hidden="true">*</span>
                         </label>
                         <input
+                          id="contact-email"
                           type="email"
                           value={email}
+                          autoComplete="email"
                           onChange={(e) => setEmail(e.target.value)}
                           required
                           placeholder="alice@example.com"
@@ -206,22 +211,26 @@ export default function ContactPage() {
                     {/* Phone + Subject row */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                          {t('contactPage.phoneNumber')} <span className="text-xs text-gray-400 font-normal">({t('contactPage.optional')})</span>
+                        <label htmlFor="contact-phone" className="block text-sm font-medium text-gray-700 mb-1.5">
+                          {t('contactPage.phoneNumber')} <span className="text-xs text-gray-600 font-normal">({t('contactPage.optional')})</span>
                         </label>
                         <input
+                          id="contact-phone"
                           type="tel"
                           value={phone}
+                          maxLength={50}
+                          autoComplete="tel"
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+1 555 000 0000"
                           className="w-full h-10 px-3 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                          {t('contactPage.subject')} <span className="text-red-500">*</span>
+                        <label htmlFor="contact-subject" className="block text-sm font-medium text-gray-700 mb-1.5">
+                          {t('contactPage.subject')} <span className="text-red-600" aria-hidden="true">*</span>
                         </label>
                         <select
+                          id="contact-subject"
                           value={subject}
                           onChange={(e) => setSubject(e.target.value)}
                           required
@@ -237,24 +246,27 @@ export default function ContactPage() {
 
                     {/* Message */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                        {t('contactPage.message')} <span className="text-red-500">*</span>
+                      <label htmlFor="contact-message" className="block text-sm font-medium text-gray-700 mb-1.5">
+                        {t('contactPage.message')} <span className="text-red-600" aria-hidden="true">*</span>
                       </label>
                       <textarea
+                          id="contact-message"
                         value={message}
+                        maxLength={2000}
+                        aria-describedby="contact-message-count"
                         onChange={(e) => setMessage(e.target.value)}
                         required
                         rows={6}
                         placeholder="Tell us how we can help. The more detail you provide, the faster we can assist you."
                         className="w-full px-3 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-none"
                       />
-                      <p className="text-xs text-gray-400 mt-1">{message.length} / 2000 characters</p>
+                      <p id="contact-message-count" className="text-xs text-gray-600 mt-1">{message.length} / 2000 characters</p>
                     </div>
 
                     <div className="flex items-center justify-between pt-1">
-                      <p className="text-xs text-gray-400 max-w-xs">
-                        By submitting this form you agree to our{' '}
-                        <Link to="/privacy" className="text-brand-600 hover:underline">{t('contactPage.privacyPolicy')}</Link>.
+                      <p className="text-xs text-gray-600 max-w-xs">
+                        {t('contactPage.dataUse')}{' '}
+                        <Link to="/privacy" className="text-brand-700 underline">{t('contactPage.privacyPolicy')}</Link>
                       </p>
                       <button
                         type="submit"

@@ -38,6 +38,7 @@ export default function RegisterPage() {
   const [email,      setEmail]      = useState('');
   const [password,   setPassword]   = useState('');
   const [confirm,    setConfirm]    = useState('');
+  const [agreed,     setAgreed]     = useState(false);
   const [error,      setError]      = useState('');
   const [loading,    setLoading]    = useState(false);
 
@@ -91,9 +92,15 @@ export default function RegisterPage() {
           {hasOAuthProviders && (
             <>
               <OAuthButtons dividerLabel="" next="/register" />
+              <p className="mt-3 text-xs text-slate-600 leading-snug">
+                {t('auth.oauthConsent')}{' '}
+                <Link to="/terms" className="text-brand-700 underline underline-offset-2">{t('auth.termsAndConditions')}</Link>
+                {' · '}
+                <Link to="/privacy" className="text-brand-700 underline underline-offset-2">{t('auth.privacyPolicy')}</Link>
+              </p>
               <div className="relative flex items-center gap-3 my-5">
                 <div className="flex-1 h-px bg-slate-200" />
-                <span className="text-xs text-slate-400 font-medium">{t('auth.orSignUpWithEmail')}</span>
+                <span className="text-xs text-slate-500 font-medium">{t('auth.orSignUpWithEmail')}</span>
                 <div className="flex-1 h-px bg-slate-200" />
               </div>
             </>
@@ -196,8 +203,27 @@ export default function RegisterPage() {
                 placeholder="Re-enter password"
               />
               {confirm && confirm !== password && (
-                <p className="mt-1 text-xs text-red-500">{t('auth.passwordsNoMatch')}</p>
+                <p id="reg-confirm-error" role="alert" className="mt-1 text-xs text-red-600">{t('auth.passwordsNoMatch')}</p>
               )}
+            </div>
+
+            {/* What the data is for + required consent */}
+            <p className="text-xs text-slate-600 leading-snug">{t('auth.signupDataUse')}</p>
+            <div className="flex items-start gap-2.5">
+              <input
+                id="reg-consent"
+                type="checkbox"
+                checked={agreed}
+                onChange={(e) => setAgreed(e.target.checked)}
+                required
+                className="mt-0.5 w-4 h-4 rounded border-slate-400 accent-brand-600 shrink-0"
+              />
+              <label htmlFor="reg-consent" className="text-sm text-slate-700 leading-snug">
+                {t('auth.consentPrefix')}{' '}
+                <Link to="/terms" target="_blank" className="text-brand-700 font-medium underline underline-offset-2">{t('auth.termsAndConditions')}</Link>{' '}
+                {t('auth.consentAnd')}{' '}
+                <Link to="/privacy" target="_blank" className="text-brand-700 font-medium underline underline-offset-2">{t('auth.privacyPolicy')}</Link>
+              </label>
             </div>
 
             {error && (
@@ -208,7 +234,7 @@ export default function RegisterPage() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || !agreed}
               className="w-full h-10 bg-brand-500 text-white text-sm font-medium rounded-lg hover:bg-brand-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {loading ? t('auth.creatingAccount') : t('auth.createAccount')}

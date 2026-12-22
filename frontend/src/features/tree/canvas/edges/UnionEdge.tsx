@@ -172,7 +172,7 @@ function UnionEdgeComponent({
                 style={{ borderColor: labelColor, color: labelColor }}
               />
               {saveError && (
-                <span className="text-[8px] text-red-500 bg-white/90 rounded px-1 whitespace-nowrap pointer-events-none">
+                <span className="text-[8px] text-red-600 bg-white/90 rounded px-1 whitespace-nowrap pointer-events-none">
                   {saveError}
                 </span>
               )}

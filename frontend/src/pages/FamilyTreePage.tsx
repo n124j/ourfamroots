@@ -206,14 +206,14 @@ export function PersonFormFields({
           onClick={() => setShowExtra((v) => !v)}
           className="flex items-center justify-between w-full px-3 py-2 text-xs font-medium text-slate-500 hover:bg-slate-50 transition-colors"
         >
-          <span>{t('treeForm.moreDetails')} <span className="text-slate-400 font-normal">({t('treeForm.optional')})</span></span>
-          <span className="text-slate-400 text-[10px]">{showExtra ? '▲ less' : '▼ more'}</span>
+          <span>{t('treeForm.moreDetails')} <span className="text-slate-500 font-normal">({t('treeForm.optional')})</span></span>
+          <span className="text-slate-500 text-[10px]">{showExtra ? '▲ less' : '▼ more'}</span>
         </button>
 
         {showExtra && (
           <div className="px-3 pb-3 space-y-3 border-t border-slate-100 pt-3">
             {/* Life dates */}
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Life dates</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Life dates</p>
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <label className="text-xs text-slate-500 mb-1 block">{t('treeForm.birthDate')}</label>
@@ -275,7 +275,7 @@ export function PersonFormFields({
             })()}
 
             {/* Born location */}
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 pt-1">{t('treeForm.bornCity')}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 pt-1">{t('treeForm.bornCity')}</p>
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <label className="text-xs text-slate-500 mb-1 block">{t('treeForm.bornCity')}</label>
@@ -302,7 +302,7 @@ export function PersonFormFields({
             {/* Died/Buried location */}
             {!values.isLiving && (
               <>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 pt-1">{t('treeForm.diedCity')}</p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 pt-1">{t('treeForm.diedCity')}</p>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="text-xs text-slate-500 mb-1 block">{t('treeForm.diedCity')}</label>
@@ -329,7 +329,7 @@ export function PersonFormFields({
             )}
 
             {/* Notes */}
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 pt-1">{t('treeForm.notes')}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 pt-1">{t('treeForm.notes')}</p>
             <div>
               <textarea
                 placeholder="Add notes about this person (max 250 characters)"
@@ -338,7 +338,7 @@ export function PersonFormFields({
                 onChange={(e) => onChange({ ...values, notes: e.target.value })}
                 className="w-full h-20 px-2 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"
               />
-              <p className="text-[10px] text-slate-400 text-right">{values.notes.length}/250</p>
+              <p className="text-[10px] text-slate-500 text-right">{values.notes.length}/250</p>
             </div>
           </div>
         )}
@@ -543,7 +543,7 @@ function AddRelationModal({
     >
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
         <h2 className="font-bold text-slate-900 mb-0.5">{cfgLabel}</h2>
-        {anchorName && <p className="text-xs text-slate-400 mb-4">for {anchorName}</p>}
+        {anchorName && <p className="text-xs text-slate-500 mb-4">for {anchorName}</p>}
 
         {/* Mode toggle */}
         <div className="flex rounded-lg border border-slate-200 overflow-hidden mb-4">
@@ -604,7 +604,7 @@ function AddRelationModal({
             />
             <div className="max-h-52 overflow-y-auto rounded-lg border border-slate-200 divide-y divide-slate-100">
               {filtered.length === 0 && (
-                <p className="px-3 py-4 text-xs text-slate-400 text-center">
+                <p className="px-3 py-4 text-xs text-slate-500 text-center">
                   {candidates.length === 0 ? t('treeForm.noOtherMembers') : t('treeForm.noMatches')}
                 </p>
               )}
@@ -718,7 +718,7 @@ function PersonPicker({
         <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-50 border border-brand-200">
           <PersonAvatar photoUrl={selectedPerson.photoUrl} name={selectedName ?? ''} sex={selectedPerson.sex ?? 'UNKNOWN'} size={24} />
           <span className="text-sm text-brand-700 font-medium flex-1 truncate">{selectedName}</span>
-          <button type="button" onClick={() => { onSelect(null); onSearch(''); }} className="text-slate-400 hover:text-slate-600 text-xs">✕</button>
+          <button type="button" onClick={() => { onSelect(null); onSearch(''); }} className="text-slate-500 hover:text-slate-600 text-xs">✕</button>
         </div>
       ) : (
         <>
@@ -731,7 +731,7 @@ function PersonPicker({
           />
           <div className="max-h-36 overflow-y-auto rounded-lg border border-slate-200 divide-y divide-slate-100">
             {filtered.length === 0 ? (
-              <p className="px-3 py-2 text-xs text-slate-400 text-center">
+              <p className="px-3 py-2 text-xs text-slate-500 text-center">
                 {emptyConstrainedMsg ?? 'No members found'}
               </p>
             ) : filtered.map((p) => {
@@ -859,7 +859,7 @@ function AddBothParentsModal({
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 space-y-4">
         <div>
           <h2 className="font-bold text-slate-900">{t('treeForm.addFatherMother')}</h2>
-          {anchorName && <p className="text-xs text-slate-400 mt-0.5">for {anchorName}</p>}
+          {anchorName && <p className="text-xs text-slate-500 mt-0.5">for {anchorName}</p>}
         </div>
 
         {anchorHasParents && (
@@ -1039,13 +1039,13 @@ function AddChildToUnionModal({
           <button
             type="button"
             onClick={() => setConfirmRemove(true)}
-            className="text-xs text-red-500 hover:text-red-700 px-2 py-0.5 rounded hover:bg-red-50 transition-colors"
+            className="text-xs text-red-600 hover:text-red-700 px-2 py-0.5 rounded hover:bg-red-50 transition-colors"
             title="Remove this union"
           >
             Remove union
           </button>
         </div>
-        <p className="text-xs text-slate-400 mb-4">for {unionLabel}</p>
+        <p className="text-xs text-slate-500 mb-4">for {unionLabel}</p>
 
         {/* Mode tabs */}
         <div className="flex rounded-lg border border-slate-200 overflow-hidden mb-4">
@@ -1137,7 +1137,7 @@ function AddChildToUnionModal({
             />
             <div className="max-h-52 overflow-y-auto rounded-lg border border-slate-200 divide-y divide-slate-100">
               {filtered.length === 0 && (
-                <p className="px-3 py-4 text-xs text-slate-400 text-center">
+                <p className="px-3 py-4 text-xs text-slate-500 text-center">
                   {candidates.length === 0 ? t('treeForm.noOtherMembers') : t('treeForm.noMatches')}
                 </p>
               )}
@@ -1460,7 +1460,7 @@ function EditPersonModal({ personId, initial, initialPhotoUrl, treeId, token, on
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium text-slate-700">{t('treeForm.profilePhoto')}</p>
-              <p className="text-xs text-slate-400 mt-0.5">{t('treeForm.photoHint')}</p>
+              <p className="text-xs text-slate-500 mt-0.5">{t('treeForm.photoHint')}</p>
               <div className="flex gap-3 mt-1">
                 <button
                   type="button"
@@ -1475,7 +1475,7 @@ function EditPersonModal({ personId, initial, initialPhotoUrl, treeId, token, on
                     type="button"
                     onClick={handleRemovePhoto}
                     disabled={loading}
-                    className="text-xs text-red-500 hover:text-red-700 disabled:opacity-50"
+                    className="text-xs text-red-600 hover:text-red-700 disabled:opacity-50"
                   >
                     Remove
                   </button>
@@ -1515,7 +1515,7 @@ function EditPersonModal({ personId, initial, initialPhotoUrl, treeId, token, on
           {/* Gallery photos */}
           <div className="mt-3 pt-3 border-t border-slate-100">
             <div className="flex items-center justify-between mb-2">
-              <p className="text-xs font-medium text-slate-600">{t('treeForm.photos')} <span className="text-slate-400 font-normal">({galleryPhotos.length}/3)</span></p>
+              <p className="text-xs font-medium text-slate-600">{t('treeForm.photos')} <span className="text-slate-500 font-normal">({galleryPhotos.length}/3)</span></p>
               {galleryPhotos.length < 3 && (
                 <button
                   type="button"
@@ -1575,7 +1575,7 @@ function EditPersonModal({ personId, initial, initialPhotoUrl, treeId, token, on
                         <button
                           type="button"
                           onClick={() => { setEditingCaption(gp.id); setCaptionDraft(gp.caption || ''); }}
-                          className="mt-1 w-16 text-[9px] text-slate-400 hover:text-slate-600 truncate block text-center"
+                          className="mt-1 w-16 text-[9px] text-slate-500 hover:text-slate-600 truncate block text-center"
                           title={gp.caption || 'Add caption'}
                         >
                           {gp.caption || 'caption'}
@@ -1603,7 +1603,7 @@ function EditPersonModal({ personId, initial, initialPhotoUrl, treeId, token, on
                 })()}
               </div>
             )}
-            {galleryLoading && <p className="text-xs text-slate-400 mt-1">Uploading...</p>}
+            {galleryLoading && <p className="text-xs text-slate-500 mt-1">Uploading...</p>}
             {galleryError && <p className="text-xs text-red-600 mt-1">{galleryError}</p>}
           </div>
         </div>
@@ -1669,7 +1669,7 @@ function EditPersonModal({ personId, initial, initialPhotoUrl, treeId, token, on
               className="flex items-center justify-between w-full px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors"
             >
               <span>{t('treeForm.moreDetails')}</span>
-              <span className="text-slate-400">{showExtra ? '▲' : '▼'}</span>
+              <span className="text-slate-500">{showExtra ? '▲' : '▼'}</span>
             </button>
 
             {showExtra && (
@@ -1677,7 +1677,7 @@ function EditPersonModal({ personId, initial, initialPhotoUrl, treeId, token, on
                 {fields.status !== 'unknown' && (
                   <>
                     {/* Dates */}
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Life dates</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Life dates</p>
                     <div className="grid grid-cols-2 gap-2">
                       <div>
                         <label className="text-xs text-slate-500 mb-1 block">{t('treeForm.birthDate')}</label>
@@ -1739,7 +1739,7 @@ function EditPersonModal({ personId, initial, initialPhotoUrl, treeId, token, on
                     })()}
 
                     {/* Born location */}
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 pt-1">{t('treeForm.bornCity')}</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 pt-1">{t('treeForm.bornCity')}</p>
                     <div className="grid grid-cols-2 gap-2">
                       <div>
                         <label className="text-xs text-slate-500 mb-1 block">{t('treeForm.bornCity')}</label>
@@ -1766,7 +1766,7 @@ function EditPersonModal({ personId, initial, initialPhotoUrl, treeId, token, on
                     {/* Died/Buried location */}
                     {fields.status !== 'living' && (
                       <>
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 pt-1">{t('treeForm.diedCity')}</p>
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 pt-1">{t('treeForm.diedCity')}</p>
                         <div className="grid grid-cols-2 gap-2">
                           <div>
                             <label className="text-xs text-slate-500 mb-1 block">{t('treeForm.diedCity')}</label>
@@ -1795,7 +1795,7 @@ function EditPersonModal({ personId, initial, initialPhotoUrl, treeId, token, on
                 )}
 
                 {/* Notes */}
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 pt-1">{t('treeForm.notes')}</p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 pt-1">{t('treeForm.notes')}</p>
                 <div>
                   <textarea
                     placeholder="Add notes about this person (max 250 characters)"
@@ -1804,7 +1804,7 @@ function EditPersonModal({ personId, initial, initialPhotoUrl, treeId, token, on
                     onChange={(e) => setFields((f) => ({ ...f, notes: e.target.value }))}
                     className="w-full h-20 px-2 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"
                   />
-                  <p className="text-[10px] text-slate-400 text-right">{fields.notes.length}/250</p>
+                  <p className="text-[10px] text-slate-500 text-right">{fields.notes.length}/250</p>
                 </div>
               </div>
             )}
@@ -1961,7 +1961,7 @@ function PersonProfileModal({
     if (!ids.length) return null;
     return (
       <div>
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 px-3 pb-1">{label} ({ids.length})</p>
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 px-3 pb-1">{label} ({ids.length})</p>
         {ids.map((id) => {
           const gp   = graphPersonMap[id];
           const name = nameMap[id] ?? 'Unknown';
@@ -1999,7 +1999,7 @@ function PersonProfileModal({
               <div className="flex-1 min-w-0">
                 <span className="text-sm text-gray-800 group-hover:text-brand-600 transition-colors truncate block">{name}</span>
                 {unionInfo && (unionDateStr || unionEndDateStr || unionInfo.isDivorced) && (
-                  <span className="text-[10px] text-gray-400 block truncate">
+                  <span className="text-[10px] text-gray-500 block truncate">
                     {unionLabel}
                     {unionInfo.isDivorced ? ` (${t('treeForm.divorced')})` : ''}
                     {unionDateStr ? ` · ${unionDateStr}` : ''}
@@ -2029,7 +2029,7 @@ function PersonProfileModal({
             {history.length > 1 && (
               <button
                 onClick={navigateBack}
-                className="text-sm text-gray-400 hover:text-gray-700 transition-colors shrink-0"
+                className="text-sm text-gray-500 hover:text-gray-700 transition-colors shrink-0"
               >
                 ←
               </button>
@@ -2038,7 +2038,7 @@ function PersonProfileModal({
           </div>
           <button
             onClick={onClose}
-            className="ml-3 w-7 h-7 shrink-0 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400"
+            className="ml-3 w-7 h-7 shrink-0 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-500"
           >
             ✕
           </button>
@@ -2112,7 +2112,7 @@ function PersonProfileModal({
                         </div>
                       )}
                       {gp.caption && (
-                        <p className="text-[9px] text-gray-400 text-center mt-0.5 w-14 truncate">{gp.caption}</p>
+                        <p className="text-[9px] text-gray-500 text-center mt-0.5 w-14 truncate">{gp.caption}</p>
                       )}
                     </div>
                   ))}
@@ -2126,7 +2126,7 @@ function PersonProfileModal({
                   {(detail.birth_date || detail.birth_year) && (
                     <div className="flex items-center gap-3 px-4 py-2.5">
                       <span className="text-green-500 shrink-0">●</span>
-                      <span className="text-xs text-gray-400 w-12 shrink-0">{t('treeForm.born')}</span>
+                      <span className="text-xs text-gray-500 w-12 shrink-0">{t('treeForm.born')}</span>
                       <span className="text-gray-800">
                         {detail.birth_date ? fmtDate(detail.birth_date) : detail.birth_year}
                       </span>
@@ -2135,14 +2135,14 @@ function PersonProfileModal({
                   {(detail.born_city || detail.born_country) && (
                     <div className="flex items-center gap-3 px-4 py-2.5">
                       <span className="text-xs shrink-0">📍</span>
-                      <span className="text-xs text-gray-400 w-12 shrink-0">{t('treeForm.bornIn')}</span>
+                      <span className="text-xs text-gray-500 w-12 shrink-0">{t('treeForm.bornIn')}</span>
                       <span className="text-gray-800">{[detail.born_city, detail.born_country].filter(Boolean).join(', ')}</span>
                     </div>
                   )}
                   {(detail.is_deceased || detail.death_date || detail.death_year) && (
                     <div className="flex items-center gap-3 px-4 py-2.5">
-                      <span className="text-gray-400 text-xs shrink-0">✝</span>
-                      <span className="text-xs text-gray-400 w-12 shrink-0">{t('treeForm.died')}</span>
+                      <span className="text-gray-500 text-xs shrink-0">✝</span>
+                      <span className="text-xs text-gray-500 w-12 shrink-0">{t('treeForm.died')}</span>
                       <span className="text-gray-800">
                         {detail.death_date ? fmtDate(detail.death_date) : detail.death_year ?? t('treeForm.unknown')}
                       </span>
@@ -2151,14 +2151,14 @@ function PersonProfileModal({
                   {(detail.died_city || detail.died_country) && (
                     <div className="flex items-center gap-3 px-4 py-2.5">
                       <span className="text-xs shrink-0">📍</span>
-                      <span className="text-xs text-gray-400 w-12 shrink-0">{t('treeForm.diedIn')}</span>
+                      <span className="text-xs text-gray-500 w-12 shrink-0">{t('treeForm.diedIn')}</span>
                       <span className="text-gray-800">{[detail.died_city, detail.died_country].filter(Boolean).join(', ')}</span>
                     </div>
                   )}
                   {detail.notes && (
                     <div className="flex items-start gap-3 px-4 py-2.5">
                       <span className="text-xs shrink-0 mt-0.5">📝</span>
-                      <span className="text-xs text-gray-400 w-12 shrink-0 mt-0.5">{t('treeForm.notesLabel')}</span>
+                      <span className="text-xs text-gray-500 w-12 shrink-0 mt-0.5">{t('treeForm.notesLabel')}</span>
                       <span className="text-gray-800 text-xs whitespace-pre-wrap">{detail.notes}</span>
                     </div>
                   )}
@@ -2178,7 +2178,7 @@ function PersonProfileModal({
                     <RelGroup ids={detail.siblings} label={t('treeForm.siblings')} />
                   </div>
                 ) : (
-                  <p className="px-4 py-6 text-center text-sm text-gray-400">{t('treeForm.noRelationshipsYet')}</p>
+                  <p className="px-4 py-6 text-center text-sm text-gray-500">{t('treeForm.noRelationshipsYet')}</p>
                 )}
               </div>
 
@@ -2414,9 +2414,9 @@ function EdgeSelectionPanel({ edge, graph, treeId, token, canWrite, onClose, onD
       <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200">
         <div className="min-w-0">
           <span className="text-sm font-semibold text-slate-700">{t('treeForm.relationshipTitle')}</span>
-          <p className="text-xs text-slate-400 mt-0.5 truncate">{subLabel}</p>
+          <p className="text-xs text-slate-500 mt-0.5 truncate">{subLabel}</p>
         </div>
-        <button onClick={onClose} className="ml-2 w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-400">✕</button>
+        <button onClick={onClose} className="ml-2 w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
       </div>
 
       <div className="flex-1 overflow-y-auto p-4">
@@ -2528,7 +2528,7 @@ function EdgeSelectionPanel({ edge, graph, treeId, token, canWrite, onClose, onD
               {!confirmDelete ? (
                 <button
                   onClick={() => { setDeleteError(''); setConfirmDelete(true); }}
-                  className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-500 rounded-lg hover:bg-red-50 border border-red-100"
+                  className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-600 rounded-lg hover:bg-red-50 border border-red-100"
                 >
                   {t('treeForm.removeRelationship')}
                 </button>
@@ -2540,7 +2540,7 @@ function EdgeSelectionPanel({ edge, graph, treeId, token, canWrite, onClose, onD
                       : t('treeForm.removeFromFamily', { name: personName })}
                   </p>
                   {onlyParent && (
-                    <p className="text-xs text-red-500">{t('treeForm.lastParentWarning')}</p>
+                    <p className="text-xs text-red-600">{t('treeForm.lastParentWarning')}</p>
                   )}
                   {!isUnion && (
                     <p className="text-xs text-slate-500">The person stays in the tree; only the parent–child link is removed.</p>
@@ -2616,12 +2616,12 @@ function SelectionPanel({
         <div className="min-w-0">
           <span className="text-sm font-semibold text-slate-700">{t('treeForm.person')}</span>
           {personName && (
-            <p className="text-xs text-slate-400 mt-0.5 truncate">{personName}</p>
+            <p className="text-xs text-slate-500 mt-0.5 truncate">{personName}</p>
           )}
         </div>
         <button
           onClick={onClose}
-          className="ml-2 w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-400"
+          className="ml-2 w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-500"
         >
           ✕
         </button>
@@ -2677,7 +2677,7 @@ function SelectionPanel({
               {!confirmDelete ? (
                 <button
                   onClick={() => { setDeleteError(''); setConfirmDelete(true); }}
-                  className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-500 rounded-lg hover:bg-red-50 border border-red-100"
+                  className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-600 rounded-lg hover:bg-red-50 border border-red-100"
                 >
                   🗑 {t('treeForm.deletePerson')}
                 </button>
@@ -2775,7 +2775,7 @@ function MembersModal({
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-md">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <h2 className="text-base font-semibold text-slate-900">{t('treePage.members')}</h2>
-          <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-400">✕</button>
+          <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
         </div>
 
         <div className="p-4 max-h-96 overflow-y-auto">
@@ -2792,7 +2792,7 @@ function MembersModal({
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-slate-800 truncate">{m.display_name}</p>
-                <p className="text-xs text-slate-400 truncate">{m.email}</p>
+                <p className="text-xs text-slate-500 truncate">{m.email}</p>
               </div>
               <span className={`text-xs font-medium px-2 py-0.5 rounded-full flex-shrink-0 ${ROLE_COLOR[m.role] ?? ROLE_COLOR.VIEWER}`}>
                 {t('roles.' + m.role)}
@@ -2890,11 +2890,11 @@ function SectionVisibilitySettings({ treeId, members }: { treeId: string; member
   return (
     <div className="border-t border-gray-100 mt-2 pt-3">
       <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider px-2 mb-1">Section visibility</p>
-      <p className="text-[11px] text-slate-400 px-2 mb-2 leading-snug">
+      <p className="text-[11px] text-slate-500 px-2 mb-2 leading-snug">
         By default, Owner/Admin/Editor members see a person&rsquo;s extra details (dates, location) &mdash; only
         Viewer-role members are hidden by default. Notes always stays visible to everyone. Grant an exception below.
       </p>
-      {loading && <div className="px-2 py-2 text-xs text-slate-400">Loading&hellip;</div>}
+      {loading && <div className="px-2 py-2 text-xs text-slate-500">Loading&hellip;</div>}
       {error && <p className="text-xs text-red-600 px-2 pb-1">{error}</p>}
       {!loading && viewerMembers.map((m) => {
         const rule = ruleFor(m.user_id);
@@ -2915,7 +2915,7 @@ function SectionVisibilitySettings({ treeId, members }: { treeId: string; member
         );
       })}
       {!loading && viewerMembers.length === 0 && (
-        <p className="px-2 py-2 text-xs text-slate-400">No Viewer-role members yet.</p>
+        <p className="px-2 py-2 text-xs text-slate-500">No Viewer-role members yet.</p>
       )}
     </div>
   );
@@ -3098,12 +3098,12 @@ export function TreeTopBar({
 
   return (
     <div className="absolute top-0 left-0 right-0 h-12 bg-white/90 backdrop-blur border-b border-slate-200 flex items-center px-3 md:px-4 gap-2 md:gap-3 z-30">
-      <Link to="/dashboard" className="text-slate-400 hover:text-slate-600 transition-colors text-sm shrink-0">
+      <Link to="/dashboard" className="text-slate-500 hover:text-slate-600 transition-colors text-sm shrink-0">
         {t('treePage.dashboard')}
       </Link>
       <div className="w-px h-5 bg-slate-200 shrink-0" />
       <span className="font-semibold text-slate-800 text-sm truncate min-w-0">{treeName}</span>
-      <span className="text-xs text-slate-400 shrink-0 hidden sm:inline">{personCount} {t('treePage.people')}</span>
+      <span className="text-xs text-slate-500 shrink-0 hidden sm:inline">{personCount} {t('treePage.people')}</span>
       {isDraft && (
         <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 shrink-0">
           {t('treePage.draftProposalBadge')}
@@ -3147,7 +3147,7 @@ export function TreeTopBar({
 
           {exportOpen && (
             <div className="absolute right-0 top-full mt-1.5 w-52 bg-white rounded-xl border border-slate-200 shadow-lg z-50 overflow-hidden">
-              <div className="px-3 pt-2.5 pb-1.5 text-[10px] font-semibold text-slate-400 uppercase tracking-widest border-b border-slate-100">
+              <div className="px-3 pt-2.5 pb-1.5 text-[10px] font-semibold text-slate-500 uppercase tracking-widest border-b border-slate-100">
                 {t('treePage.export')}
               </div>
               <div className="py-1">
@@ -3827,7 +3827,7 @@ export default function FamilyTreePage() {
             <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-40 w-[calc(100vw-2rem)] max-w-xs sm:max-w-sm">
               <div className="bg-white rounded-2xl shadow-2xl ring-1 ring-black/10 overflow-hidden">
                 <div className="flex items-center gap-2 px-3 py-2.5 border-b border-gray-100">
-                  <svg className="w-4 h-4 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-4 h-4 text-gray-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                       d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                   </svg>
@@ -3866,7 +3866,7 @@ export default function FamilyTreePage() {
                             {p.photoUrl ? (
                               <img src={p.photoUrl} alt="" className="w-7 h-7 rounded-full object-cover shrink-0" />
                             ) : (
-                              <span className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center shrink-0 text-xs text-gray-400">
+                              <span className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center shrink-0 text-xs text-gray-500">
                                 {(p.displayGivenName?.[0] ?? p.displaySurname?.[0] ?? '?').toUpperCase()}
                               </span>
                             )}
@@ -3877,7 +3877,7 @@ export default function FamilyTreePage() {
                     })}
                   </ul>
                 ) : (
-                  <p className="px-4 py-3 text-sm text-gray-400">No people found.</p>
+                  <p className="px-4 py-3 text-sm text-gray-500">No people found.</p>
                 )}
               </div>
               <p className="text-center text-[10px] text-white/70 mt-1.5">Esc, Ctrl+Space, or ⌘K to close</p>
@@ -4068,7 +4068,7 @@ export default function FamilyTreePage() {
         >
           <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
             <h2 className="font-bold text-slate-900 mb-1">{t('treePage.post')}</h2>
-            <p className="text-xs text-slate-400 mb-4">{t('treePage.postDesc')}</p>
+            <p className="text-xs text-slate-500 mb-4">{t('treePage.postDesc')}</p>
             <form
               onSubmit={async (e) => {
                 e.preventDefault();
@@ -4255,7 +4255,7 @@ function LayoutsModal({
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 max-h-[80vh] flex flex-col">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold text-slate-900">Saved layouts</h2>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 text-xl leading-none">×</button>
+          <button onClick={onClose} className="text-slate-500 hover:text-slate-600 text-xl leading-none">×</button>
         </div>
 
         {/* Save current */}
@@ -4280,7 +4280,7 @@ function LayoutsModal({
         {/* Saved list */}
         <div className="flex-1 overflow-y-auto min-h-0">
           {layouts.length === 0 ? (
-            <p className="text-sm text-slate-400 text-center py-8">
+            <p className="text-sm text-slate-500 text-center py-8">
               No layouts saved yet. Arrange the canvas and save it with a name.
             </p>
           ) : (
@@ -4289,7 +4289,7 @@ function LayoutsModal({
                 <div key={l.id} className="flex items-center gap-3 px-3 py-2.5 rounded-lg border border-slate-200 hover:bg-slate-50">
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-slate-800 truncate">{l.name}</p>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-500">
                       {new Date(l.savedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}
                       {' · '}{Object.keys(l.positions).length} nodes
                     </p>
@@ -4302,7 +4302,7 @@ function LayoutsModal({
                   </button>
                   <button
                     onClick={() => handleDelete(l.id)}
-                    className="px-2.5 py-1 text-xs font-medium text-red-500 bg-white border border-red-200 rounded-lg hover:bg-red-50 transition-colors"
+                    className="px-2.5 py-1 text-xs font-medium text-red-600 bg-white border border-red-200 rounded-lg hover:bg-red-50 transition-colors"
                   >
                     Delete
                   </button>
@@ -4334,7 +4334,7 @@ function CanvasColorField({
           className="w-7 h-7 rounded cursor-pointer border-0 p-0 bg-transparent"
           title={value}
         />
-        <span className="text-xs text-slate-400 font-mono w-14">{value}</span>
+        <span className="text-xs text-slate-500 font-mono w-14">{value}</span>
       </div>
     </div>
   );
@@ -4354,7 +4354,7 @@ function CanvasThemeModal({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
           <h2 className="text-sm font-semibold text-slate-900">Tree canvas theme</h2>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 text-lg leading-none">×</button>
+          <button onClick={onClose} className="text-slate-500 hover:text-slate-600 text-lg leading-none">×</button>
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 space-y-4">

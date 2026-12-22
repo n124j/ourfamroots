@@ -8,14 +8,11 @@
     <link rel="preconnect" href="https://ourfamroots.com" />
     <link rel="dns-prefetch" href="https://ourfamroots.com" />
 
-    <!-- Decorative fonts for the printable Family Tree Poster view -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- crossorigin is required so html-to-image (PDF export) can read this
-         stylesheet's cssRules to embed the fonts — without it, the browser
-         blocks CSSOM access to cross-origin stylesheets with a SecurityError
-         and the export silently falls back to a generic font. -->
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" crossorigin="anonymous" />
+    <!-- Poster-view fonts (Great Vibes, EB Garamond) are self-hosted via
+         @fontsource and imported in src/main.tsx. Loading them from Google
+         Fonts sent every visitor's IP address to Google, which EU courts
+         have treated as a GDPR violation without consent. Same-origin fonts
+         also let html-to-image embed them in PDF export without CORS. -->
 
     <!-- Primary SEO -->
     <title>OurFamRoots — Free Family Tree Builder | Genealogy Software Online</title>
@@ -78,12 +75,6 @@
             "price": "0",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock"
-          },
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.8",
-            "ratingCount": "42",
-            "bestRating": "5"
           },
           "featureList": [
             "Interactive ancestry fan chart up to 8 generations",
