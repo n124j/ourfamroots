@@ -258,6 +258,7 @@ services:
         environment: *backend-env
         command: >
             celery -A src.infrastructure.media.celery_app worker
+              --beat --schedule=/tmp/celerybeat-schedule
               --loglevel=info
               --queues=media,ai_import,default
               --concurrency=1

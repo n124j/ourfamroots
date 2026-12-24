@@ -80,6 +80,11 @@ class UserModel(Base, TenantMixin, TimestampMixin):
     deletion_request_expires_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+    # Set when the user confirms deleting their own account (never by admin
+    # deactivation). The daily retention job erases the account 30 days later.
+    deletion_confirmed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     email_verification_token: Mapped[str | None] = mapped_column(
         String(128), nullable=True
     )

@@ -115,8 +115,10 @@ class UserService:
             if not user.password_hash or not self._hasher.verify(password, user.password_hash):
                 raise InvalidCredentialsError("Password is incorrect")
 
-            # Soft-delete: mark inactive rather than hard DELETE
+            # Disable now; the daily retention job erases the account 30 days
+            # after deletion_confirmed_at (see privacy/retention_tasks.py).
             user.is_active = False
+            user.deletion_confirmed_at = datetime.now(tz=timezone.utc)
             await self._uow.users.update(user)
 
         await self._tokens.revoke_all_for_user(user_id)
@@ -150,6 +152,7 @@ class UserService:
                 raise TokenExpiredError()
 
             user.is_active = False
+            user.deletion_confirmed_at = datetime.now(tz=timezone.utc)
             user.deletion_request_token = None
             user.deletion_request_expires_at = None
             await self._uow.users.update(user)

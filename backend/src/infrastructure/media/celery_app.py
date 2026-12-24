@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 
 from celery import Celery
+from celery.schedules import crontab
 
 # ── Create app ─────────────────────────────────────────────────────────────────
 
@@ -46,6 +47,12 @@ celery_app.conf.update(
             "task": "src.infrastructure.subscriptions.subscription_tasks.send_expiry_reminders",
             "schedule": 900.0,  # every 15 minutes
         },
+        # Erase self-deleted accounts after 30 days and sign-in records after
+        # 90 days, as the Privacy Policy promises. Keeps admin audit records.
+        "run-data-retention": {
+            "task": "src.infrastructure.privacy.retention_tasks.run_data_retention",
+            "schedule": crontab(hour=3, minute=15),
+        },
     },
 )
 
@@ -60,3 +67,4 @@ celery_app.autodiscover_tasks(["src.infrastructure.media", "src.infrastructure.s
 from src.infrastructure.subscriptions import subscription_tasks  # noqa: F401,E402
 from src.infrastructure.broadcast import broadcast_tasks  # noqa: F401,E402
 from src.infrastructure.ai_import import ai_import_tasks  # noqa: F401,E402
+from src.infrastructure.privacy import retention_tasks  # noqa: F401,E402
